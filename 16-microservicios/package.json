@@ -1,0 +1,9 @@
+{
+  "name": "@aprende-nestjs/16-microservicios",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Extra dependencies for the exercises of section 16-microservicios",
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {}
+}

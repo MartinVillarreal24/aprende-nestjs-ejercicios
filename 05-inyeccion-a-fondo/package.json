@@ -1,0 +1,9 @@
+{
+  "name": "@aprende-nestjs/05-inyeccion-a-fondo",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Extra dependencies for the exercises of section 05-inyeccion-a-fondo",
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@aprende-nestjs/10-http",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Extra dependencies for the exercises of section 10-http",
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {}
+}

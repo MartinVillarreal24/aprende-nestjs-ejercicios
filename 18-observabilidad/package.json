@@ -1,0 +1,9 @@
+{
+  "name": "@aprende-nestjs/18-observabilidad",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Extra dependencies for the exercises of section 18-observabilidad",
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {}
+}

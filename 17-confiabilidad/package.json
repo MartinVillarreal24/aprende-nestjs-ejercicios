@@ -1,0 +1,9 @@
+{
+  "name": "@aprende-nestjs/17-confiabilidad",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Extra dependencies for the exercises of section 17-confiabilidad",
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {}
+}

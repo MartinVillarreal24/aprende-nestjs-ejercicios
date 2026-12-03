@@ -1,0 +1,9 @@
+{
+  "name": "@aprende-nestjs/08-datos",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Extra dependencies for the exercises of section 08-datos",
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {}
+}

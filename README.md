@@ -18,6 +18,14 @@ cd <carpeta-clonada>
 npm install
 ```
 
+Esto instala todo el repositorio. Si solo vas a hacer una sección, puedes instalar únicamente lo suyo (más lo común):
+
+```bash
+npm install --include-workspace-root -w 01-primeros-pasos
+```
+
+(cambia `01-primeros-pasos` por la carpeta de la sección). Sin `--include-workspace-root` npm no instalaría Nest ni Vitest.
+
 ## Hacer un ejercicio
 
 Cada lección te dice el identificador del ejercicio (por ejemplo `hola-nest`). Ejecuta solo sus pruebas:

@@ -1,0 +1,9 @@
+{
+  "name": "@aprende-nestjs/20-arquitectura-y-herramientas",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Extra dependencies for the exercises of section 20-arquitectura-y-herramientas",
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {}
+}

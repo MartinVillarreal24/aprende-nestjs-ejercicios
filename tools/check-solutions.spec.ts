@@ -85,3 +85,28 @@ describe('checkSolutions', () => {
     );
   });
 });
+
+describe('checkSolutions with section dependencies', () => {
+  it('resolves a dependency installed only inside the section folder', async () => {
+    const { cpSync, mkdirSync, mkdtempSync, writeFileSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const dir = mkdtempSync(join(tmpdir(), 'section-dep-'));
+    cpSync(fixture('good'), dir, { recursive: true });
+    const section = join(dir, '01-primeros-pasos');
+    const pkg = join(section, 'node_modules', 'section-only');
+    mkdirSync(pkg, { recursive: true });
+    writeFileSync(join(pkg, 'package.json'), '{"name":"section-only","type":"module","main":"index.js"}');
+    writeFileSync(join(pkg, 'index.js'), 'export const bonus = 0;\n');
+    writeFileSync(
+      join(section, 'package.json'),
+      '{"name":"@aprende-nestjs/01-primeros-pasos","private":true,"type":"module","dependencies":{"section-only":"1.0.0"}}',
+    );
+    const exercise = join(section, 'suma');
+    writeFileSync(
+      join(exercise, 'solution', 'add.ts'),
+      "import { bonus } from 'section-only';\nexport function add(a: number, b: number): number {\n  return a + b + bonus;\n}\n",
+    );
+    const results = await checkSolutions({ projectDir, exercisesDir: dir });
+    expect(results[0]).toMatchObject({ ok: true, problems: [] });
+  });
+});

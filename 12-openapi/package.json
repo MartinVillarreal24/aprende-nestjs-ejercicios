@@ -1,0 +1,9 @@
+{
+  "name": "@aprende-nestjs/12-openapi",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Extra dependencies for the exercises of section 12-openapi",
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {}
+}

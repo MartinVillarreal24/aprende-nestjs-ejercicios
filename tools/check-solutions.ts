@@ -156,6 +156,16 @@ async function runVariant(
     }
     symlinkSync(join(projectDir, 'node_modules'), join(tmp, 'node_modules'), 'dir');
 
+    // Section packages: each section may declare extra dependencies in its own
+    // package.json, and npm may install some of them in <section>/node_modules.
+    for (const section of new Set(exercises.map((e) => e.section))) {
+      mkdirSync(join(tmp, section), { recursive: true });
+      const manifest = join(exercisesDir, section, 'package.json');
+      if (existsSync(manifest)) cpSync(manifest, join(tmp, section, 'package.json'));
+      const modules = join(exercisesDir, section, 'node_modules');
+      if (existsSync(modules)) symlinkSync(modules, join(tmp, section, 'node_modules'), 'dir');
+    }
+
     for (const { section, id } of exercises) {
       const from = join(exercisesDir, section, id);
       const to = join(tmp, section, id);

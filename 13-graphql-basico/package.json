@@ -1,0 +1,9 @@
+{
+  "name": "@aprende-nestjs/13-graphql-basico",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Extra dependencies for the exercises of section 13-graphql-basico",
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {}
+}

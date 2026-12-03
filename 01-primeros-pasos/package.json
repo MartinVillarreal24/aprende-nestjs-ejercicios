@@ -1,0 +1,9 @@
+{
+  "name": "@aprende-nestjs/01-primeros-pasos",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Extra dependencies for the exercises of section 01-primeros-pasos",
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {}
+}

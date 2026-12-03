@@ -1,0 +1,9 @@
+{
+  "name": "@aprende-nestjs/21-produccion-y-proyectos",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Extra dependencies for the exercises of section 21-produccion-y-proyectos",
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@aprende-nestjs/02-controladores",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Extra dependencies for the exercises of section 02-controladores",
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {}
+}

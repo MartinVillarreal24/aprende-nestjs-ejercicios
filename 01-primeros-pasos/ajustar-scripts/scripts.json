@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "build": "tsc",
+    "start": "nest start",
+    "start:dev": "nest start",
+    "start:debug": "nest start --debug",
+    "start:prod": "nest start"
+  }
+}

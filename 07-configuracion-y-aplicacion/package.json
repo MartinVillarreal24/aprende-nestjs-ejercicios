@@ -4,6 +4,11 @@
   "private": true,
   "description": "Extra dependencies for the exercises of section 07-configuracion-y-aplicacion",
   "type": "module",
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "@nestjs/config": "12.1.1",
+    "@nestjs/i18n": "0.0.3",
+    "class-transformer": "0.5.1",
+    "class-validator": "0.14.4",
+    "zod": "4.6.7"
+  }
 }

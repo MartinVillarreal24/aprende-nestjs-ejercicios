@@ -1,0 +1,20 @@
+import { Inject, Injectable, Scope } from '@nestjs/common';
+import { REQUEST } from '@nestjs/core';
+
+interface PeticionConCabeceras {
+  headers: Record<string, string | undefined>;
+}
+
+@Injectable({ scope: Scope.REQUEST })
+export class SesionService {
+  constructor(@Inject(REQUEST) private readonly peticion: PeticionConCabeceras) {}
+
+  saludo(): string {
+    const usuario = this.peticion.headers['x-usuario'];
+    return usuario ? `Hola, ${usuario}` : 'Hola, anonimo';
+  }
+
+  esAdmin(): boolean {
+    return this.peticion.headers['x-rol'] === 'admin';
+  }
+}

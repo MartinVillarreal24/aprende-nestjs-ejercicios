@@ -1,0 +1,40 @@
+# Ejercicios de Aprende NestJS
+
+Este repositorio contiene los ejercicios del curso Aprende NestJS. Cada ejercicio es una carpeta con código a medio hacer y pruebas que fallan: tu trabajo es editar el código hasta que las pruebas pasen.
+
+## Requisitos
+
+- Node.js 22.12 o superior. Recomendamos la versión LTS actual (Node 24).
+- npm (viene con Node).
+- Docker es opcional: solo lo necesitarás en las secciones que usan servicios externos (Redis, RabbitMQ, Postgres...). Cuando lleguemos a ellas, el repositorio incluirá un `compose.yaml` y la lección te lo indicará.
+
+Comprueba tu versión con `node --version`.
+
+## Empezar
+
+```bash
+git clone <url-del-repositorio>
+cd <carpeta-clonada>
+npm install
+```
+
+## Hacer un ejercicio
+
+Cada lección te dice el identificador del ejercicio (por ejemplo `hola-nest`). Ejecuta solo sus pruebas:
+
+```bash
+npm test -- hola-nest
+```
+
+Al principio fallarán, y está bien: el mensaje te explica qué se esperaba. Abre la carpeta del ejercicio (`<NN>-<sección>/<identificador>/`), edita los archivos que indica la lección y vuelve a ejecutar el comando hasta que todo pase. Para que las pruebas se repitan solas al guardar, usa `npm run test:watch -- hola-nest`.
+
+No edites los archivos `*.spec.ts`: son las pruebas.
+
+## Soluciones
+
+Dentro de cada ejercicio hay una carpeta `solution/` con los archivos resueltos, con los mismos nombres que los que tú editas. Intenta resolverlo primero: te cuesta un rato, pero es la forma de aprender de verdad. Si te atascas, usa las tres pistas de la lección antes de mirar la solución, y cuando la mires, compárala con tu código y entiende por qué funciona.
+
+## Si algo no funciona
+
+- `npm install` falla o las pruebas no arrancan: revisa que tu versión de Node cumpla los requisitos.
+- Hay muchas pruebas fallando que no son del ejercicio: pasa el identificador (`npm test -- <identificador>`) para ejecutar solo las de ese ejercicio.

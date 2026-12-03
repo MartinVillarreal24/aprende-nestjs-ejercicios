@@ -1,0 +1,25 @@
+// The 21 course sections, in order. An exercise lives in
+// `<NN>-<slug>/<exercise-id>/`; the site relies on these exact folder names.
+export const SECTIONS: readonly string[] = [
+  '01-primeros-pasos',
+  '02-controladores',
+  '03-providers-y-modulos',
+  '04-ciclo-de-una-peticion',
+  '05-inyeccion-a-fondo',
+  '06-testing',
+  '07-configuracion-y-aplicacion',
+  '08-datos',
+  '09-seguridad',
+  '10-http',
+  '11-segundo-plano',
+  '12-openapi',
+  '13-graphql-basico',
+  '14-graphql-avanzado',
+  '15-websockets',
+  '16-microservicios',
+  '17-confiabilidad',
+  '18-observabilidad',
+  '19-ia-y-mcp',
+  '20-arquitectura-y-herramientas',
+  '21-produccion-y-proyectos',
+];

@@ -4,6 +4,24 @@
   "private": true,
   "description": "Extra dependencies for the exercises of section 08-datos",
   "type": "module",
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "@libsql/client": "0.18.0",
+    "@mikro-orm/core": "7.2.13",
+    "@mikro-orm/decorators": "7.2.13",
+    "@mikro-orm/nestjs": "7.1.0",
+    "@mikro-orm/sqlite": "7.2.13",
+    "@nestjs/cache-manager": "12.0.5",
+    "@nestjs/drizzle": "0.0.2",
+    "@nestjs/mongoose": "12.0.2",
+    "@nestjs/sequelize": "12.0.1",
+    "@nestjs/typeorm": "12.0.3",
+    "better-sqlite3": "13.2.0",
+    "cache-manager": "7.2.9",
+    "drizzle-orm": "0.45.4",
+    "mongoose": "9.13.2",
+    "sequelize": "6.37.8",
+    "sequelize-typescript": "2.1.6",
+    "sqlite3": "6.0.1",
+    "typeorm": "1.1.4"
+  }
 }

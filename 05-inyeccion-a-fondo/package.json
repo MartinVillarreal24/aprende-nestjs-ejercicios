@@ -4,6 +4,8 @@
   "private": true,
   "description": "Extra dependencies for the exercises of section 05-inyeccion-a-fondo",
   "type": "module",
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "@nestjs/platform-fastify": "12.6.3",
+    "nestjs-cls": "7.1.0"
+  }
 }

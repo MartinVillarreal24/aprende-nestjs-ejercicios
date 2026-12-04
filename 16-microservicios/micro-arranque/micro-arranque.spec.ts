@@ -36,7 +36,7 @@ describe('micro-arranque', () => {
   it('usa el puerto que recibe como argumento', async () => {
     const primero = await arrancar(0).catch(() => null);
     if (!primero) {
-      return expect.fail('arrancar() todavía no devuelve la aplicación.');
+      return expect.fail('arrancar() no devolvió la aplicación.');
     }
     const { port } = primero.unwrap<Server>().address() as AddressInfo;
     await primero.close();

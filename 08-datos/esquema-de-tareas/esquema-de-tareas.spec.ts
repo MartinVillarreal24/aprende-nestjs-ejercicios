@@ -4,7 +4,7 @@ import { drizzle } from 'drizzle-orm/libsql';
 import { describe, expect, it } from 'vitest';
 import { tareas } from './schema.js';
 
-// El esquema inicial no tiene todas las columnas: se tratan como `any` para que el archivo compile con ambas versiones.
+// Se trata como `any` para que el archivo compile aunque falten columnas.
 const tabla: any = tareas;
 
 function columna(nombre: string) {

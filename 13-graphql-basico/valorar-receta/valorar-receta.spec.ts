@@ -41,6 +41,13 @@ describe('valorar-receta', () => {
     expect(mensajes.join(' '), 'Con 6 puntos debería fallar la validación de puntos (usa @Min(1) y @Max(5)).').toContain('puntos');
   });
 
+  it('rechaza puntos por debajo de 1', async () => {
+    const res = await consulta('mutation { valorar(datos: { recetaId: "r1", puntos: 0 }) { id } }');
+    const mensajes = res.body.errors?.[0]?.extensions?.originalError?.message ?? [];
+
+    expect(mensajes.join(' '), 'Con 0 puntos debería fallar la validación de puntos (usa @Min(1)).').toContain('puntos');
+  });
+
   it('una receta que no existe da null', async () => {
     const res = await consulta('mutation { valorar(datos: { recetaId: "nada", puntos: 3 }) { id } }');
 

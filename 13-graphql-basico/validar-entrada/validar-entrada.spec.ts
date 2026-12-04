@@ -40,6 +40,12 @@ describe('validar-entrada', () => {
     expect(mensajes(res), 'Un nombre de 2 letras debería fallar: añade @Length(3, 20) al campo nombre.').toContain('nombre');
   });
 
+  it('rechaza un nombre demasiado largo', async () => {
+    const res = await registrar('N'.repeat(21), 30, 'largo@ejemplo.com');
+
+    expect(mensajes(res), 'Un nombre de 21 letras debería fallar: @Length(3, 20) también pone el máximo.').toContain('nombre');
+  });
+
   it('rechaza a los menores de edad', async () => {
     const res = await registrar('Marina', 17, 'marina@ejemplo.com');
 

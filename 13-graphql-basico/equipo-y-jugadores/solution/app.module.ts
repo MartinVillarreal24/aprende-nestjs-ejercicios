@@ -20,7 +20,6 @@ export class Equipo {
 
   @Field()
   nombre: string;
-
 }
 
 @Injectable()

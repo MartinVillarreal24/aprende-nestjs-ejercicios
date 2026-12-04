@@ -1,4 +1,5 @@
 import { Controller, Get, Module, Session } from '@nestjs/common';
+import { createHmac } from 'node:crypto';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { NestExpressApplication } from '@nestjs/platform-express';
@@ -50,6 +51,14 @@ describe('contador-de-visitas: crearApp()', () => {
     expect(cabecera, 'Debería enviar la cookie de sesión (connect.sid).').toContain('connect.sid=');
     expect(cabecera, 'La cookie debería ser HttpOnly (opción cookie.httpOnly).').toContain('HttpOnly');
     expect(cabecera, 'La cookie debería tener SameSite=Lax (opción cookie.sameSite).').toContain('SameSite=Lax');
+  });
+
+  it('firma la cookie con el secreto del ejercicio', async () => {
+    const res = await request(app.getHttpServer()).get('/visitas');
+    const valor = decodeURIComponent((res.headers['set-cookie']?.[0] ?? '').split(';')[0].split('=').slice(1).join('='));
+    const [, id = '', firma = ''] = /^s:(.+)\.([^.]+)$/.exec(valor) ?? [];
+    const esperada = createHmac('sha256', 'secreto-del-ejercicio').update(id).digest('base64').replace(/=+$/, '');
+    expect(firma, 'La cookie debería estar firmada con el secreto \'secreto-del-ejercicio\' (opción secret).').toBe(esperada);
   });
 
   it('no crea sesiones para quien no guarda nada', async () => {

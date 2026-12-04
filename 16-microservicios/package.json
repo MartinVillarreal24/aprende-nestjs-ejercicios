@@ -4,6 +4,7 @@
   "private": true,
   "description": "Extra dependencies for the exercises of section 16-microservicios",
   "type": "module",
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "@nestjs/microservices": "12.6.3"
+  }
 }

@@ -4,6 +4,15 @@
   "private": true,
   "description": "Extra dependencies for the exercises of section 17-confiabilidad",
   "type": "module",
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@nestjs/idempotency": "0.0.4",
+    "@nestjs/locks": "0.0.6",
+    "@nestjs/outbox": "0.1.4",
+    "@nestjs/resilience": "0.0.3",
+    "@nestjs/schedule": "12.0.4",
+    "@nestjs/terminus": "12.2.0",
+    "@nestjs/workflows": "0.0.5",
+    "drizzle-orm": "0.45.4"
+  }
 }

@@ -4,6 +4,16 @@
   "private": true,
   "description": "Extra dependencies for the exercises of section 19-ia-y-mcp",
   "type": "module",
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "@nestjs/ai": "0.0.2",
+    "@nestjs/mcp": "0.0.5",
+    "@nestjs/resilience": "0.0.3",
+    "@nestjs/workflows": "0.0.5",
+    "ai": "7.1.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  }
 }

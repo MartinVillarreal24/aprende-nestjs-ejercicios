@@ -8,5 +8,9 @@ export default defineConfig({
   test: {
     include: ['[0-9][0-9]-*/**/*.spec.ts'],
     exclude: ['**/node_modules/**', '**/solution/**'],
+    // Generous limits: a Nest app boots slowly on a busy or modest machine, and
+    // a learner's test must not fail just because the computer is slow.
+    testTimeout: 20_000,
+    hookTimeout: 30_000,
   },
 });

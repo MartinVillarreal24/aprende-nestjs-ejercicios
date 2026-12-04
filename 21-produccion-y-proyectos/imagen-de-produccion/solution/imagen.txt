@@ -1,0 +1,19 @@
+# Stage 1: install everything and compile
+FROM node:24 AS build
+WORKDIR /usr/src/app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+RUN npm prune --omit=dev
+
+# Stage 2: only what runs
+FROM node:24-slim
+ENV NODE_ENV=production
+WORKDIR /usr/src/app
+COPY --from=build /usr/src/app/node_modules ./node_modules
+COPY --from=build /usr/src/app/dist ./dist
+COPY --from=build /usr/src/app/package.json ./
+USER node
+EXPOSE 3000
+CMD ["node", "dist/main"]

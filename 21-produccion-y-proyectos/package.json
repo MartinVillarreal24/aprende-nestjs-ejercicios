@@ -4,6 +4,11 @@
   "private": true,
   "description": "Extra dependencies for the exercises of section 21-produccion-y-proyectos",
   "type": "module",
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "@libsql/client": "0.18.0",
+    "@nestjs/platform-fastify": "12.6.3",
+    "@nestjs/webhooks": "0.0.4",
+    "drizzle-orm": "0.45.4",
+    "zod": "4.6.7"
+  }
 }

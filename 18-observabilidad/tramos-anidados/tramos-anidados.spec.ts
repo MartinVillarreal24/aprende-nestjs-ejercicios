@@ -21,7 +21,7 @@ describe('tramos-anidados', () => {
 
   beforeEach(() => exportador.reset());
 
-  it('procesar() sigue devolviendo "ok" y deja tres tramos', async () => {
+  it('procesar() devuelve "ok" y deja tres tramos', async () => {
     const resultado = await new PedidosService().procesar('p-1');
 
     expect(resultado).toBe('ok');

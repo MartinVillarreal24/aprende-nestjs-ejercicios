@@ -22,7 +22,7 @@ describe('tramo-de-precios', () => {
 
   beforeEach(() => exportador.reset());
 
-  it('cotizar() sigue devolviendo el total', async () => {
+  it('cotizar() devuelve el total', async () => {
     const total = await new PreciosService().cotizar({
       articulos: [{ nombre: 'taza', precio: 8 }, { nombre: 'plato', precio: 12 }],
     });

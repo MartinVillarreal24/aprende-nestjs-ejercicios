@@ -43,7 +43,7 @@ describe('tramo-manual-observe', () => {
   it('devuelve la suma de los precios', async () => {
     const total = await servicio.recalcular('p-1', [10, 5, 2.5]);
 
-    expect(total, 'recalcular() debería seguir devolviendo la suma de los precios.').toBe(17.5);
+    expect(total, 'recalcular() debería devolver la suma de los precios.').toBe(17.5);
   });
 
   it('el cálculo ocurre en un tramo con el id del pedido como etiqueta', async () => {

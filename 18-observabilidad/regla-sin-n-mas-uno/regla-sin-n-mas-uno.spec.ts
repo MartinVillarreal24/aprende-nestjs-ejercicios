@@ -28,7 +28,7 @@ describe('regla-sin-n-mas-uno', () => {
     catalogo = moduleRef.get(CatalogoService);
   });
 
-  it('el listado sigue siendo el mismo: producto, nombre y categoría', async () => {
+  it('el listado devuelve cada producto, nombre y categoría', async () => {
     const lista = await catalogo.listar();
 
     expect(lista, 'Deberían salir los 10 productos.').toHaveLength(10);

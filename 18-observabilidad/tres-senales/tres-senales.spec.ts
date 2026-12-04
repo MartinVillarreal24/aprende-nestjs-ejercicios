@@ -36,7 +36,7 @@ describe('tres-senales', () => {
   it('un cobro correcto devuelve el recibo y deja las tres señales', async () => {
     const recibo = await pedidos.cobrar(7, 50);
 
-    expect(recibo, 'cobrar() debería seguir devolviendo el recibo.').toBe('recibo-7');
+    expect(recibo, 'cobrar() debería devolver el recibo.').toBe('recibo-7');
     expect(telemetria.tramos, 'La traza: el cobro debería ir dentro del tramo "pedidos.cobrar".').toEqual([
       'pedidos.cobrar',
     ]);

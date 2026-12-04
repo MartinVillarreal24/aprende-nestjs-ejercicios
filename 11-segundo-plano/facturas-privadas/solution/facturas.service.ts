@@ -3,8 +3,8 @@ import { InjectDisk, StorageDisk, StorageFileNotFoundError } from '@nestjs/stora
 
 @Injectable()
 export class FacturasService {
-  // Las facturas son privadas: viven en el disco llamado 'privado',
-  // no en el disco por defecto.
+  // Invoices are private: they live on the disk named 'privado',
+  // not on the default disk.
   constructor(@InjectDisk('privado') private readonly disco: StorageDisk) {}
 
   async guardar(numero: string, texto: string): Promise<void> {

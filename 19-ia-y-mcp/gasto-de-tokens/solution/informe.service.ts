@@ -10,7 +10,7 @@ export interface Respuesta {
 export class InformeService {
   constructor(private readonly ai: AiService) {}
 
-  // Devuelve el texto del modelo y los tokens totales que costó la llamada.
+  // Returns the model's text and the total tokens the call cost.
   async responder(pregunta: string): Promise<Respuesta> {
     const resultado = await this.ai.generateText({ prompt: pregunta });
     return { texto: resultado.text, tokens: resultado.usage.totalTokens };

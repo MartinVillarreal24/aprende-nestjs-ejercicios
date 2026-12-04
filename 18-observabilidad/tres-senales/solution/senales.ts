@@ -2,14 +2,14 @@ import { Inject, Injectable } from '@nestjs/common';
 
 export const TELEMETRIA = Symbol('TELEMETRIA');
 
-// Un modelo mínimo de las tres señales, sin librerías: en las lecciones
-// siguientes usarás las reales (OpenTelemetry y @nestjs/observe).
+// A minimal model of the three signals, with no libraries: in the following
+// lessons you will use the real ones (OpenTelemetry and @nestjs/observe).
 export interface Telemetria {
-  // Registro: una frase sobre algo que ocurrió.
+  // Log: a sentence about something that happened.
   registrar(nivel: 'info' | 'error', mensaje: string, atributos?: Record<string, unknown>): void;
-  // Métrica: un número que se acumula.
+  // Metric: a number that accumulates.
   contar(nombre: string, atributos?: Record<string, string>): void;
-  // Traza: un tramo con nombre y duración.
+  // Trace: a span with a name and a duration.
   tramo<T>(nombre: string, trabajo: () => Promise<T>): Promise<T>;
 }
 

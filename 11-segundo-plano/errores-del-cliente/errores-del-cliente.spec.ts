@@ -6,7 +6,7 @@ import { ProductosService } from './productos.service.js';
 
 async function servicioCon(fetchFalso: unknown) {
   const moduleRef = await Test.createTestingModule({
-    // retry: false para no esperar reintentos; timeout corto para la prueba del tiempo de espera.
+    // retry: false so it does not wait for retries; short timeout for the timeout test.
     imports: [HttpClientModule.register({ baseUrl: 'https://api.ejemplo.test', retry: false, timeout: 30, fetch: fetchFalso as typeof fetch })],
     providers: [ProductosService],
   }).compile();

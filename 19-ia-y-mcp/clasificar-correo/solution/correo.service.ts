@@ -2,9 +2,9 @@ import { Injectable } from '@nestjs/common';
 import { AiService } from '@nestjs/ai';
 import { z } from 'zod';
 
-// El modelo debe contestar con un objeto de dos campos:
-//  - categoria: 'envio', 'pago' o 'otro'
-//  - urgente: true o false
+// The model must answer with an object of two fields:
+//  - categoria: 'envio', 'pago' or 'otro'
+//  - urgente: true or false
 export const clasificacionSchema = z.object({
   categoria: z.enum(['envio', 'pago', 'otro']),
   urgente: z.boolean(),

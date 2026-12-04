@@ -14,11 +14,11 @@ export class CrearProductoDto {
   descripcion?: string;
 }
 
-// Todos los campos de CrearProductoDto, pero opcionales.
+// All the fields of CrearProductoDto, but optional.
 export class ActualizarProductoDto extends PartialType(CrearProductoDto) {}
 
-// Solo nombre y precio.
+// Only nombre and precio.
 export class ResumenProductoDto extends PickType(CrearProductoDto, ['nombre', 'precio'] as const) {}
 
-// Todos menos costo.
+// All but costo.
 export class ProductoPublicoDto extends OmitType(CrearProductoDto, ['costo'] as const) {}

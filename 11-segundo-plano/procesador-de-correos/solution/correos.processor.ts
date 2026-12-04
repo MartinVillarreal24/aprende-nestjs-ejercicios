@@ -24,7 +24,7 @@ export class ResumenMail implements Mailable<{ nombre: string }> {
   }
 }
 
-/** Recuerda qué correos ya se enviaron, para que un trabajo repetido no envíe dos veces. */
+/** Remembers which emails were already sent, so a repeated job does not send twice. */
 @Injectable()
 export class EnviosRegistro {
   private readonly enviados = new Set<string>();
@@ -47,7 +47,7 @@ export class CorreosProcessor extends WorkerHost {
     super();
   }
 
-  // El id del trabajo (job.id) identifica el correo: es la clave del registro.
+  // The job id (job.id) identifies the email: it is the key of the record.
   async process(job: Job<TrabajoCorreo>): Promise<void> {
     const clave = job.id!;
     if (this.registro.yaEnviado(clave)) {

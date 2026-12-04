@@ -21,7 +21,7 @@ describe('cotizaciones-con-axios', () => {
     peticiones = [];
     enVuelo = 0;
     maximoEnVuelo = 0;
-    // HttpService de mentira: get() devuelve un observable que "tarda" 20 ms.
+    // Fake HttpService: get() returns an observable that "takes" 20 ms.
     const falso = {
       get: vi.fn((url: string) =>
         new Observable<AxiosResponse>((suscriptor) => {

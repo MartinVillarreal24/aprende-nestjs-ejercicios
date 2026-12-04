@@ -9,7 +9,7 @@ describe('tarea-de-limpieza', () => {
   let servicio: MantenimientoService;
 
   beforeEach(async () => {
-    // Reloj falso ANTES de arrancar: los temporizadores se crean al iniciar la aplicación.
+    // Fake clock BEFORE starting: the timers are created when the application starts.
     vi.useFakeTimers({ now: new Date('2026-01-01T10:30:00Z') });
     const moduleRef = await Test.createTestingModule({
       imports: [ScheduleModule.forRoot()],

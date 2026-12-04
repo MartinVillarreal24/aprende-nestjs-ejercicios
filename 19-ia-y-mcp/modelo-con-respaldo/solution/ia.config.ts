@@ -1,10 +1,10 @@
 import type { AiModuleRootOptions } from '@nestjs/ai';
 import type { LanguageModel } from 'ai';
 
-// Configura dos modelos con nombre:
-//  - `default`: el principal. Si falla, se prueba el modelo `respaldo`.
-//  - `respaldo`: el modelo de reserva.
-// Cada modelo se reintenta hasta 2 veces (sin espera entre intentos) antes de pasar al siguiente.
+// Configures two named models:
+//  - `default`: the main one. If it fails, the `respaldo` model is tried.
+//  - `respaldo`: the fallback model.
+// Each model is retried up to 2 times (with no wait between attempts) before moving on to the next.
 export function opcionesIa(principal: LanguageModel, respaldo: LanguageModel): AiModuleRootOptions {
   return {
     models: {

@@ -5,8 +5,8 @@ import { AiService } from '@nestjs/ai';
 export class AsistenteService {
   constructor(private readonly ai: AiService) {}
 
-  // Pregunta al modelo y devuelve su texto.
-  // Las instrucciones deben ser exactamente: 'Responde siempre en una frase.'
+  // Asks the model and returns its text.
+  // The instructions are exactly: 'Responde siempre en una frase.'
   async responder(pregunta: string): Promise<string> {
     const resultado = await this.ai.generateText({
       instructions: 'Responde siempre en una frase.',

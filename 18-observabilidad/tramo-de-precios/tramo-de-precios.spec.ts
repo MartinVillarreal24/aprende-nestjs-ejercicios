@@ -4,7 +4,7 @@ import { InMemorySpanExporter, SimpleSpanProcessor, TracerProvider } from '@open
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { PreciosService } from './precios.js';
 
-// Un SDK de OpenTelemetry mínimo que guarda los tramos en memoria: sin red ni colector.
+// A minimal OpenTelemetry SDK that keeps the spans in memory: no network or collector.
 const exportador = new InMemorySpanExporter();
 const proveedor = new TracerProvider({ spanProcessors: [new SimpleSpanProcessor({ exporter: exportador })] });
 

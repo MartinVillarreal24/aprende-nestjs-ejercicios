@@ -16,8 +16,8 @@ const pedidos: Pedido[] = [
 
 @Injectable()
 export class PedidosTools {
-  // Devuelve solo los pedidos de quien llama a la herramienta.
-  // El nombre del usuario está en `ctx.user.nombre`; nunca lo pidas como argumento del modelo.
+  // Returns only the orders of whoever calls the tool.
+  // The user's name is in `ctx.user.nombre`; never ask for it as a model argument.
   @AgentFunction({
     name: 'mis-pedidos',
     description: 'Lista los pedidos de la persona con la que hablas.',

@@ -6,7 +6,7 @@ export class Pagina {
   total: number;
 }
 
-// Documenta una respuesta 200 con forma { total, resultados: modelo[] }.
+// Documents a 200 response shaped like { total, resultados: modelo[] }.
 export function ApiPaginada<T>(modelo: Type<T>) {
   return applyDecorators(
     ApiExtraModels(Pagina, modelo),

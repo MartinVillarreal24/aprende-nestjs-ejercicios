@@ -4,8 +4,8 @@ import { Test } from '@nestjs/testing';
 import { describe, expect, it } from 'vitest';
 import { IndiceService } from './indice.service.js';
 
-// Un "modelo de embeddings" de mentira: un vector de 3 posiciones que cuenta
-// si el texto menciona sombra, sol o agua.
+// A fake "embeddings model": a 3-position vector that records
+// whether the text mentions shade, sun or water.
 const palabras = ['sombra', 'sol', 'agua'];
 const crearModelo = () =>
   new FakeEmbeddingModel((llamada) => ({

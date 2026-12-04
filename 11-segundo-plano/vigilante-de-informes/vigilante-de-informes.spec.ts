@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { InformesVigilante } from './vigilante.js';
 
-// Los decoradores de @nestjs/bullmq guardan el nombre del evento como metadato
-// en el método. Aquí lo leemos directamente, sin necesidad de Redis.
+// The @nestjs/bullmq decorators store the event name as metadata
+// on the method. Here we read it directly, with no need for Redis.
 const CLAVE_EVENTO = 'bullmq:worker_events_metadata';
 
 function eventoDe(metodo: unknown): string | undefined {

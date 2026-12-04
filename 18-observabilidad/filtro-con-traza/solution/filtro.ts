@@ -33,7 +33,7 @@ export class ErroresConTrazaFilter implements ExceptionFilter {
   }
 }
 
-// Hace lo que haría la instrumentación HTTP: un tramo por petición, activo mientras dura.
+// Does what the HTTP instrumentation would do: one span per request, active while it lasts.
 @Injectable()
 export class TramoPorPeticionMiddleware implements NestMiddleware {
   use(_req: Request, res: Response, next: NextFunction) {

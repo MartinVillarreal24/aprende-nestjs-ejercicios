@@ -3,7 +3,7 @@ import { Test } from '@nestjs/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { InformesService } from './informes.service.js';
 
-// No hace falta Redis: sustituimos la cola por un doble que solo anota las llamadas.
+// No Redis needed: we replace the queue with a double that only records the calls.
 describe('productor-de-informes', () => {
   const cola = { add: vi.fn() };
   let servicio: InformesService;

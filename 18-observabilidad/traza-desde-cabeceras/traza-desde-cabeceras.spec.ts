@@ -7,7 +7,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 const SIN_MUESTREAR = '00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-00';
 
-// Casos con respuesta única: la comparamos con el generador real de @nestjs/observe.
+// Cases with a single answer: we compare it against the real generator from @nestjs/observe.
 const conOpenTelemetry: Record<string, Record<string, string>> = {
   'solo x-request-id': { 'x-request-id': 'pedido-42' },
   'solo traceparent': { traceparent: TRACEPARENT },
@@ -19,7 +19,7 @@ const sinOpenTelemetry: Record<string, Record<string, string>> = {
   'los dos, distintos': { traceparent: TRACEPARENT, 'x-request-id': 'pedido-42' },
 };
 
-// Casos en los que no hay identificador aprovechable: sale uno nuevo.
+// Cases where there is no usable identifier: a new one comes out.
 const aleatorios: Record<string, Record<string, string>> = {
   'sin cabeceras': {},
   'x-request-id con espacios': { 'x-request-id': 'hola mundo' },

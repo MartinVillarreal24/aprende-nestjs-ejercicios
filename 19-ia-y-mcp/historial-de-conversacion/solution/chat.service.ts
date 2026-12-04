@@ -8,10 +8,10 @@ export class ChatService {
 
   constructor(private readonly ai: AiService) {}
 
-  // Responde al mensaje de una conversación recordando lo anterior.
-  //  1. Añade el mensaje del usuario al historial de `id`.
-  //  2. Llama al modelo con `messages` (el historial completo).
-  //  3. Guarda en el historial lo que el modelo añadió (`responseMessages`).
+  // Answers a conversation's message, remembering what came before.
+  //  1. Adds the user's message to the history of `id`.
+  //  2. Calls the model with `messages` (the full history).
+  //  3. Saves to the history what the model added (`responseMessages`).
   async enviar(id: string, texto: string): Promise<string> {
     const mensajes = [...this.historial(id), { role: 'user' as const, content: texto }];
     const resultado = await this.ai.generateText({ messages: mensajes });

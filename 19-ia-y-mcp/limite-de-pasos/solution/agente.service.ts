@@ -14,7 +14,7 @@ export class RelojTools {
 export class AgenteService {
   constructor(private readonly ai: AiService) {}
 
-  // El agente nunca debe dar más de 3 pasos (llamadas al modelo) por pregunta.
+  // The agent never takes more than 3 steps (model calls) per question.
   async preguntar(pregunta: string) {
     const resultado = await this.ai.generateText({
       prompt: pregunta,

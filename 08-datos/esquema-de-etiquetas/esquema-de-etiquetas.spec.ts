@@ -3,7 +3,7 @@ import { drizzle } from 'drizzle-orm/libsql';
 import { describe, expect, it } from 'vitest';
 import { etiquetas } from './schema.js';
 
-// Se trata como `any` para que el archivo compile aunque falten columnas.
+// Treated as `any` so the file compiles even when columns are missing.
 const tabla: any = etiquetas;
 
 async function baseDeDatos() {

@@ -3,9 +3,9 @@ import { AgentFunction } from '@nestjs/ai';
 import { Tool } from '@nestjs/mcp';
 import { z } from 'zod';
 
-// Este método ya lo puede llamar un modelo de tu aplicación (@AgentFunction).
-// Haz que también lo puedan llamar clientes MCP, con el mismo nombre,
-// la misma descripción y el mismo esquema.
+// A model in your application can already call this method (@AgentFunction).
+// MCP clients can also call it, with the same name,
+// the same description and the same schema.
 @Injectable()
 export class SaludosTools {
   @Tool({

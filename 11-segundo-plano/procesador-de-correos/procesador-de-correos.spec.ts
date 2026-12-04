@@ -3,7 +3,7 @@ import { Test } from '@nestjs/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { BienvenidaMail, CorreosProcessor, EnviosRegistro, ResumenMail, type TrabajoCorreo } from './correos.processor.js';
 
-// Sin Redis: el procesador es una clase con process(job); le damos trabajos falsos.
+// No Redis: the processor is a class with process(job); we give it fake jobs.
 function trabajo(id: string, datos: Partial<TrabajoCorreo> = {}) {
   return { id, data: { tipo: 'bienvenida', usuarioId: 1, nombre: 'Ana', email: 'ana@ejemplo.test', ...datos } } as never;
 }

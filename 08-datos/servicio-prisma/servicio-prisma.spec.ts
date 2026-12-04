@@ -3,7 +3,7 @@ import { Test } from '@nestjs/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { PrismaService, TareasService, type Tarea, type TareaDelegate } from './tareas.service.js';
 
-// Un "Prisma" falso que guarda las tareas en un array y entiende lo básico.
+// A fake "Prisma" that stores the tasks in an array and understands the basics.
 class PrismaFalso extends PrismaService {
   filas: Tarea[] = [];
   tarea: TareaDelegate = {

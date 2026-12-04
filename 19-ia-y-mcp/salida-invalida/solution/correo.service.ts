@@ -13,9 +13,9 @@ export type Clasificacion = z.infer<typeof clasificacionSchema>;
 export class CorreoService {
   constructor(private readonly ai: AiService) {}
 
-  // Si el modelo contesta algo que no cumple el esquema (AiOutputError),
-  // devuelve { categoria: 'otro', urgente: false } en lugar de fallar.
-  // Cualquier otro error debe seguir propagándose.
+  // If the model answers something that does not satisfy the schema (AiOutputError),
+  // it returns { categoria: 'otro', urgente: false } instead of failing.
+  // Any other error keeps propagating.
   async clasificar(texto: string): Promise<Clasificacion> {
     try {
       const resultado = await this.ai.generateObject({

@@ -16,9 +16,9 @@ const tickets: Ticket[] = [
 
 @Injectable()
 export class TicketsMcp {
-  // Devuelve solo los tickets del equipo de quien llama.
-  // El equipo viene en el token verificado: `ctx.authInfo?.extra?.equipo`.
-  // Nunca lo aceptes como argumento: el modelo podría pedir el de otro equipo.
+  // Returns only the tickets of the caller's team.
+  // The team comes in the verified token: `ctx.authInfo?.extra?.equipo`.
+  // Never accept it as an argument: the model could ask for another team's.
   @Tool({
     name: 'buscar-tickets',
     description: 'Busca tickets de tu equipo por una palabra del asunto.',

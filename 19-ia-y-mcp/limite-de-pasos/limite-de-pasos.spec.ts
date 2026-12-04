@@ -6,7 +6,7 @@ import { AgenteService, RelojTools } from './agente.service.js';
 
 describe('limite-de-pasos', () => {
   it('un modelo que nunca termina se corta a los 3 pasos', async () => {
-    // Este modelo pide la hora una y otra vez, sin contestar nunca.
+    // This model asks for the time over and over, never answering.
     const modelo = new FakeModel(() => ({ toolCalls: [{ name: 'hora' }] }));
     const moduleRef = await Test.createTestingModule({
       imports: [AiModule.forRoot({ models: { default: modelo } })],

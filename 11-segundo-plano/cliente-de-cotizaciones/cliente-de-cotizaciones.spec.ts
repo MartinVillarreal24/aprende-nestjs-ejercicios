@@ -16,7 +16,7 @@ describe('cliente-de-cotizaciones', () => {
 
   beforeEach(async () => {
     llamadas = [];
-    // fetch falso: ninguna petición sale a la red.
+    // Fake fetch: no request goes out to the network.
     const fetchFalso = async (url: string | URL | Request, init?: RequestInit) => {
       llamadas.push({
         metodo: init?.method ?? 'GET',

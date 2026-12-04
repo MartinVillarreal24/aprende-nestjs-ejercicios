@@ -13,10 +13,10 @@ export class PlantasMcp {
     return Object.keys(plantas);
   }
 
-  // Publica cada planta como recurso: plantas://helecho, plantas://cactus...
-  //  - es una plantilla de URI con la variable {id}
+  // Publishes each plant as a resource: plantas://helecho, plantas://cactus...
+  //  - it is a URI template with the variable {id}
   //  - mimeType 'application/json'
-  //  - si la planta no existe, lanza NotFoundException
+  //  - if the plant does not exist, it throws NotFoundException
   @ResourceTemplate({ uriTemplate: 'plantas://{id}', name: 'ficha-de-planta', mimeType: 'application/json' })
   ficha({ id }: { id: string }) {
     const planta = plantas[id];

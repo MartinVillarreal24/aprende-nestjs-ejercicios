@@ -3,7 +3,7 @@ import { Test } from '@nestjs/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { BienvenidaMail, RegistroService } from './bienvenida.js';
 
-// Sin SMTP: InMemoryMailTransport guarda los correos en memoria para inspeccionarlos.
+// No SMTP: InMemoryMailTransport keeps the emails in memory so they can be inspected.
 describe('correo-de-bienvenida', () => {
   let transporte: InMemoryMailTransport;
   let servicio: RegistroService;

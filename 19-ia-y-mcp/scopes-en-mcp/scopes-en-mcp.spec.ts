@@ -7,7 +7,7 @@ import { JardinMcp } from './jardin.mcp.js';
 
 const RECURSO = 'http://127.0.0.1:3000/mcp';
 
-// Verificador de mentira: el "token" es el nombre de la persona.
+// Fake verifier: the "token" is the person's name.
 @Injectable()
 class VerificadorDePrueba implements McpTokenVerifier {
   verifyAccessToken(token: string) {

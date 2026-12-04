@@ -11,10 +11,10 @@ export interface Entrada {
 export class BuscadorService {
   constructor(private readonly ai: AiService) {}
 
-  // Devuelve los `cuantos` textos del índice más parecidos a la consulta:
-  //  1. convierte la consulta en un vector con embed()
-  //  2. mide su parecido con cada entrada con cosineSimilarity()
-  //  3. ordena de más a menos parecido y devuelve los textos
+  // Returns the `cuantos` texts in the index most similar to the query:
+  //  1. turns the query into a vector with embed()
+  //  2. measures its similarity to each entry with cosineSimilarity()
+  //  3. sorts from most to least similar and returns the texts
   async buscar(consulta: string, indice: Entrada[], cuantos: number): Promise<string[]> {
     const { embedding } = await this.ai.embed({ value: consulta });
     return indice

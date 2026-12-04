@@ -4,9 +4,9 @@ import { z } from 'zod';
 
 @Injectable()
 export class RiegoMcp {
-  // Publica una plantilla de mensaje con nombre 'plan-de-riego':
-  //  - argumento: { planta: texto }
-  //  - devuelve el texto 'Escribe un plan de riego semanal para: <planta>.'
+  // Publishes a message template named 'plan-de-riego':
+  //  - argument: { planta: text }
+  //  - returns the text 'Escribe un plan de riego semanal para: <planta>.'
   @Prompt({
     name: 'plan-de-riego',
     description: 'Pide un plan de riego semanal para una planta.',

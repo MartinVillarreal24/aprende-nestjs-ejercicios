@@ -1,5 +1,5 @@
 export class CrearProductoDto {
-  /** Nombre visible del producto */
+  /** Visible name of the product */
   nombre: string;
 
   precio: number;

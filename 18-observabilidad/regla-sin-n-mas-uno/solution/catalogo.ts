@@ -20,7 +20,7 @@ const CATEGORIAS = new Map([
   [3, 'ocio'],
 ]);
 
-// Un "repositorio" cuyas consultas dejan un tramo 'db.query', como haría un driver instrumentado.
+// A "repository" whose queries leave a 'db.query' span, as an instrumented driver would.
 @Injectable()
 export class Repositorio {
   async productos(): Promise<Producto[]> {
@@ -52,7 +52,7 @@ export class Repositorio {
 export class CatalogoService {
   constructor(private readonly repositorio: Repositorio) {}
 
-  // Regla de producción: GET /productos hace como máximo 2 consultas, tenga los productos que tenga.
+  // Production rule: GET /productos makes at most 2 queries, however many products there are.
   async listar() {
     const productos = await this.repositorio.productos();
     const categorias = await this.repositorio.categorias([

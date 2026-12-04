@@ -14,8 +14,8 @@ export class SaludoService {
   }
 }
 
-// En la aplicación real este sería un modelo de un proveedor. Aquí, uno que
-// siempre falla, para que ninguna prueba dependa de él por accidente.
+// In the real application this would be a provider's model. Here, one that
+// always fails, so that no test depends on it by accident.
 const modeloDeProduccion = new FakeModel(() => providerError(401, { message: 'No hay clave de API' }));
 
 @Module({
@@ -24,7 +24,7 @@ const modeloDeProduccion = new FakeModel(() => providerError(401, { message: 'No
 })
 export class AppModule {}
 
-// Crea el módulo de pruebas de AppModule con `modelo` en lugar del modelo `default`.
+// Creates AppModule's testing module with `modelo` in place of the `default` model.
 export async function crearModuloDePrueba(modelo: LanguageModel): Promise<TestingModule> {
   return overrideModels(Test.createTestingModule({ imports: [AppModule] }), { default: modelo }).compile();
 }

@@ -3,7 +3,7 @@ import { Test } from '@nestjs/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { PrismaService, TareasService, type Tarea, type TareaDelegate, type Transaccion } from './tareas.service.js';
 
-// Un "Prisma" falso: $transaction guarda una copia y la restaura si hay error.
+// A fake "Prisma": $transaction keeps a copy and restores it if there is an error.
 class PrismaFalso extends PrismaService {
   filas: Tarea[] = [
     { id: 1, titulo: 'Una', hecha: false },

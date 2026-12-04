@@ -15,7 +15,7 @@ export class InventarioTools {
     return { producto, unidades: existencias.get(producto) ?? 0 };
   }
 
-  // Solo quien tenga el permiso 'inventario:escribir' debe poder llamar a esta herramienta.
+  // Only whoever has the 'inventario:escribir' permission can call this tool.
   @AgentFunction({
     name: 'descontar-existencias',
     description: 'Resta unidades del inventario de un producto.',

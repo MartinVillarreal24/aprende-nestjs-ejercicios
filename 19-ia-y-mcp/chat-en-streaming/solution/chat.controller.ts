@@ -6,8 +6,8 @@ import type { Response } from 'express';
 export class ChatController {
   constructor(private readonly ai: AiService) {}
 
-  // POST /chat con { "pregunta": "..." } debe responder en streaming:
-  // llama a streamText() y envía el resultado a `respuesta` con pipeUIMessageStreamToResponse().
+  // POST /chat with { "pregunta": "..." } responds by streaming:
+  // it calls streamText() and sends the result to `respuesta` with pipeUIMessageStreamToResponse().
   @Post()
   async chat(@Body() cuerpo: { pregunta: string }, @Res() respuesta: Response) {
     const flujo = this.ai.streamText({ prompt: cuerpo.pregunta });

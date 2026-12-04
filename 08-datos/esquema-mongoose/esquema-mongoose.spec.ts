@@ -2,7 +2,7 @@ import { Mongoose } from 'mongoose';
 import { describe, expect, it } from 'vitest';
 import { TareaSchema } from './tarea.schema.js';
 
-// Un Mongoose propio, sin conexión: validar y rellenar valores no necesita servidor.
+// A standalone Mongoose, with no connection: validating and filling in values needs no server.
 function modelo() {
   return new Mongoose().model('Tarea', TareaSchema);
 }

@@ -6,9 +6,9 @@ const pedidos = new Map([['p1', 'enviado']]);
 
 @Injectable()
 export class PedidosMcp {
-  // Si el pedido no existe, el modelo debe leer el mensaje 'No existe el pedido <id>'
-  // para poder corregirse. Lanza una excepción HTTP de Nest (no un Error genérico):
-  // el módulo solo muestra al cliente los mensajes de las HttpException.
+  // If the order does not exist, the model must read the message 'No existe el pedido <id>'
+  // so it can correct itself. It throws a Nest HTTP exception (not a generic Error):
+  // the module only shows the client the messages of HttpExceptions.
   @Tool({
     name: 'estado-del-pedido',
     description: 'Estado de un pedido por su id.',

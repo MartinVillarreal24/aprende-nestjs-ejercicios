@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { InformesProcessor } from './informes.processor.js';
 
-// Probamos el procesador sin Redis ni cola: es una clase con un método
-// process(job), así que le damos un trabajo falso con lo mínimo que usa.
+// We test the processor without Redis or a queue: it is a class with a
+// process(job) method, so we hand it a fake job with the bare minimum it uses.
 function trabajoFalso(name: string, data: { titulo: string; paginas: number }) {
   return { name, data, id: '1', updateProgress: vi.fn(async (_porcentaje: number) => {}) };
 }

@@ -7,10 +7,10 @@ const catalogo = new Map([
   ['cactus', { nombre: 'Cactus', precio: 8 }],
 ]);
 
-// Expón este método como herramienta del modelo:
-//  - nombre de la herramienta: 'buscar-producto'
-//  - una descripción que explique qué hace
-//  - entrada: un objeto con `nombre` (texto), con una descripción para el campo
+// Exposes this method as a tool for the model:
+//  - tool name: 'buscar-producto'
+//  - a description that explains what it does
+//  - input: an object with `nombre` (text), with a description for the field
 @Injectable()
 export class CatalogoTools {
   @AgentFunction({

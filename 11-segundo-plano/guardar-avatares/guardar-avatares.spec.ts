@@ -3,8 +3,8 @@ import { Test } from '@nestjs/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { AvataresService } from './avatares.service.js';
 
-// InMemoryDisk tiene la misma interfaz que un disco local o de S3, pero vive
-// en memoria: las pruebas no tocan el disco ni la red.
+// InMemoryDisk has the same interface as a local or S3 disk, but lives
+// in memory: the tests touch neither the disk nor the network.
 describe('guardar-avatares', () => {
   let disco: InMemoryDisk;
   let servicio: AvataresService;

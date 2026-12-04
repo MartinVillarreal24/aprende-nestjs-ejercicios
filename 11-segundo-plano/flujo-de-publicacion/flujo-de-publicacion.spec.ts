@@ -3,7 +3,7 @@ import { Test } from '@nestjs/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PublicacionesService } from './publicaciones.js';
 
-// Sin Redis: el FlowProducer es un doble que anota el árbol que recibe.
+// No Redis: the FlowProducer is a double that records the tree it receives.
 describe('flujo-de-publicacion', () => {
   const flujo = { add: vi.fn() };
   let servicio: PublicacionesService;

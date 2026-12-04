@@ -6,8 +6,8 @@ import { firstValueFrom } from 'rxjs';
 export class CotizacionesService {
   constructor(private readonly http: HttpService) {}
 
-  // `this.http.get(...)` devuelve un Observable, no una promesa, y la
-  // petición solo se envía al suscribirse.
+  // `this.http.get(...)` returns an Observable, not a promise, and the
+  // request is only sent on subscription.
   async obtener(moneda: string): Promise<number> {
     const respuesta = await firstValueFrom(this.http.get<{ valor: number }>(`/cotizacion/${moneda}`));
     return respuesta.data.valor;

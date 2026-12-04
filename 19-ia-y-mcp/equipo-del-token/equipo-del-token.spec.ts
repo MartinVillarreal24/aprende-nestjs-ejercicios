@@ -7,7 +7,7 @@ import { TicketsMcp } from './tickets.mcp.js';
 
 const RECURSO = 'http://127.0.0.1:3000/mcp';
 
-// Verificador de mentira: el token es el nombre del equipo.
+// Fake verifier: the token is the team's name.
 @Injectable()
 class VerificadorDePrueba implements McpTokenVerifier {
   verifyAccessToken(token: string) {

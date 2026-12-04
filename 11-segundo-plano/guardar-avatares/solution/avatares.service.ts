@@ -3,7 +3,7 @@ import { StorageDisk } from '@nestjs/storage';
 
 @Injectable()
 export class AvataresService {
-  // StorageDisk es el disco por defecto del módulo de almacenamiento.
+  // StorageDisk is the default disk of the storage module.
   constructor(private readonly disco: StorageDisk) {}
 
   private clave(usuario: number): string {

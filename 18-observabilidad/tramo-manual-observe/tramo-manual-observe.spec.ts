@@ -3,8 +3,8 @@ import { TracerService } from '@nestjs/observe';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { RecalculoService } from './recalculo.js';
 
-// Un TracerService de mentira que apunta lo que le piden. Así probamos nuestras
-// llamadas sin cuenta, sin red y sin el SDK real.
+// A fake TracerService that records what it is asked. This way we test our
+// calls without an account, without a network and without the real SDK.
 function crearFalso() {
   const tramos: { nombre: string; etiquetas: Record<string, unknown> }[] = [];
   const contadores: Record<string, number> = {};

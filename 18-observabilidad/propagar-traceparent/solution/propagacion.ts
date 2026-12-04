@@ -4,13 +4,13 @@ import type { NextFunction, Request, Response } from 'express';
 
 const tracer = trace.getTracer('tienda');
 
-// Lado cliente: copia en `cabeceras` el contexto de traza activo (la cabecera `traceparent`).
+// Client side: copies the active trace context (the `traceparent` header) into `cabeceras`.
 export function inyectarContexto(cabeceras: Record<string, string> = {}): Record<string, string> {
   propagation.inject(context.active(), cabeceras);
   return cabeceras;
 }
 
-// Lado servidor: hace que lo que ocurra después se ejecute dentro del contexto que llegó en las cabeceras.
+// Server side: makes whatever happens next run inside the context that arrived in the headers.
 @Injectable()
 export class ExtraerContextoMiddleware implements NestMiddleware {
   use(req: Request, _res: Response, next: NextFunction) {

@@ -4,8 +4,8 @@ import { Test } from '@nestjs/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { TAREA, TareasService, type Tarea } from './tareas.service.js';
 
-// Un modelo falso con las operaciones que usa el servicio.
-// Cada consulta devuelve un objeto con sort() y exec(), como las de Mongoose.
+// A fake model with the operations the service uses.
+// Each query returns an object with sort() and exec(), like Mongoose's.
 class ModeloFalso {
   filas: Tarea[] = [];
   siguiente = 1;

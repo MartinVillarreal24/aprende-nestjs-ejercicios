@@ -13,10 +13,10 @@ export class HistorialService {
     this.mensajes.set(id, [...(this.mensajes.get(id) ?? []), ...nuevos]);
   }
 
-  // Devuelve los mensajes más recientes que caben en MAXIMO_DE_TOKENS
-  // (suma de `estimar` de cada uno), en su orden original, y siempre
-  // empezando por un mensaje de rol 'user': si el recorte deja un mensaje
-  // de otro rol al principio, descártalo hasta llegar a uno de usuario.
+  // Returns the most recent messages that fit in MAXIMO_DE_TOKENS
+  // (the sum of `estimar` for each one), in their original order, and always
+  // starting with a message with the 'user' role: if the cut leaves a message
+  // of another role at the start, drop it until reaching a user one.
   historial(id: string): ModelMessage[] {
     const todos = this.mensajes.get(id) ?? [];
     let gastados = 0;

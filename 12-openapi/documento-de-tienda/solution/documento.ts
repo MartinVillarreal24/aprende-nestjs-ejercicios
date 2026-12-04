@@ -1,6 +1,6 @@
 import { DocumentBuilder } from '@nestjs/swagger';
 
-// Devuelve la configuración del documento OpenAPI de la tienda.
+// Returns the configuration of the shop's OpenAPI document.
 export function crearConfiguracion() {
   return new DocumentBuilder()
     .setTitle('API de la tienda')

@@ -17,7 +17,7 @@ export class UsuariosService {
 @Injectable()
 export class CorreosService {
   async encolarResumen(usuario: Usuario, dia: string): Promise<void> {
-    // En la aplicación real añade un trabajo a la cola; aquí no importa.
+    // In the real application this adds a job to the queue; it does not matter here.
   }
 }
 

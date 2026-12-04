@@ -1,8 +1,8 @@
 import { type CanActivate, type ExecutionContext, Injectable } from '@nestjs/common';
 
-// Protege el endpoint MCP con una clave de API.
-// Debe dejar pasar solo las peticiones con la cabecera `x-api-key: semilla`.
-// Sin ella, Nest responde 403 antes de leer ningún mensaje MCP.
+// Protects the MCP endpoint with an API key.
+// It lets through only requests with the header `x-api-key: semilla`.
+// Without it, Nest responds 403 before reading any MCP message.
 @Injectable()
 export class ClaveGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {

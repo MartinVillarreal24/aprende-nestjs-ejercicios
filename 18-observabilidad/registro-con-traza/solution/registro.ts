@@ -3,8 +3,8 @@ import { logs, SeverityNumber } from '@opentelemetry/api-logs';
 
 const logger = logs.getLogger('tienda');
 
-// Un LoggerService de Nest que, en lugar de escribir en la consola, emite
-// registros de OpenTelemetry.
+// A Nest LoggerService that, instead of writing to the console, emits
+// OpenTelemetry log records.
 export class RegistroOtel implements LoggerService {
   log(mensaje: unknown, contexto?: string) {
     this.emitir(SeverityNumber.INFO, 'INFO', mensaje, contexto);

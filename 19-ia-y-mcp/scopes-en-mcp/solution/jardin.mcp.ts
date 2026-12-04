@@ -16,8 +16,8 @@ export class JardinMcp {
     return plantas;
   }
 
-  // Esta herramienta modifica datos: solo debe poder llamarla quien tenga el
-  // permiso (scope) 'jardin:escribir'.
+  // This tool modifies data: only whoever has the
+  // 'jardin:escribir' permission (scope) can call it.
   @Tool({
     name: 'plantar',
     description: 'Añade una planta al jardín.',

@@ -4,10 +4,10 @@ import { z } from 'zod';
 
 @Injectable()
 export class ClimaMcp {
-  // Expón esta herramienta por MCP:
-  //  - descripción: algo que explique que convierte grados Celsius a Fahrenheit
-  //  - entrada: { celsius: número }, con una descripción en el campo
-  // Devuelve un texto como '86 °F'.
+  // Exposes this tool over MCP:
+  //  - description: something explaining that it converts degrees Celsius to Fahrenheit
+  //  - input: { celsius: number }, with a description on the field
+  // Returns text such as '86 °F'.
   @Tool({
     name: 'convertir-temperatura',
     description: 'Convierte grados Celsius a Fahrenheit.',

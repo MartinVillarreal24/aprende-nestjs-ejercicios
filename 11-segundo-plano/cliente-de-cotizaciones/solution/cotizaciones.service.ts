@@ -8,7 +8,7 @@ export interface Cotizacion {
 
 @Injectable()
 export class CotizacionesService {
-  // El módulo registra este cliente con una baseUrl: usa rutas relativas.
+  // The module registers this client with a baseUrl: use relative paths.
   constructor(private readonly http: HttpClient) {}
 
   async obtener(moneda: string, base: string): Promise<Cotizacion> {

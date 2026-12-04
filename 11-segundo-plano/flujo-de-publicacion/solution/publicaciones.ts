@@ -6,8 +6,8 @@ import { FlowProducer } from 'bullmq';
 export class PublicacionesService {
   constructor(@InjectFlowProducer('publicacion') private readonly flujo: FlowProducer) {}
 
-  // Un flujo es un árbol de trabajos: el padre solo se ejecuta cuando TODOS
-  // sus hijos han terminado.
+  // A flow is a tree of jobs: the parent only runs when ALL
+  // its children have finished.
   async publicar(titulo: string): Promise<string | undefined> {
     const arbol = await this.flujo.add({
       name: 'publicar',

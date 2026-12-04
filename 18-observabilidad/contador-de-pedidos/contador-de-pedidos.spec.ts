@@ -8,8 +8,8 @@ import {
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { PedidosMetricas } from './metricas.js';
 
-// Las métricas se agregan en memoria y se leen con un exportador en memoria.
-// DELTA: cada lectura trae solo lo ocurrido desde la anterior, así las pruebas no se pisan.
+// Metrics are aggregated in memory and read with an in-memory exporter.
+// DELTA: each read brings only what happened since the previous one, so the tests do not step on each other.
 const exportador = new InMemoryMetricExporter(AggregationTemporality.DELTA);
 const lector = new PeriodicExportingMetricReader({ exporter: exportador, exportIntervalMillis: 3_600_000 });
 const proveedor = new MeterProvider({ readers: [lector] });

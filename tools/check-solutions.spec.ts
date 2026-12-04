@@ -54,6 +54,17 @@ describe('checkSolutions', () => {
     expect(result!.problems.join('\n')).toContain('nuevo.ts');
   });
 
+  it('accepts a tests-only exercise (sections 07-21): spec and data files, the whole code in solution/', async () => {
+    const [result] = await run('tests-only-good');
+    expect(result).toMatchObject({ id: 'suma', ok: true, problems: [] });
+  });
+
+  it('reports starter code in a tests-only exercise', async () => {
+    const [result] = await run('tests-only-with-starter');
+    expect(result!.ok).toBe(false);
+    expect(result!.problems.join('\n')).toMatch(/add\.ts.*tests only/i);
+  });
+
   it('reports an exercise without a solution folder', async () => {
     const [result] = await run('no-solution');
     expect(result!.ok).toBe(false);

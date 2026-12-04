@@ -23,3 +23,19 @@ export const SECTIONS: readonly string[] = [
   '20-arquitectura-y-herramientas',
   '21-produccion-y-proyectos',
 ];
+
+/**
+ * How much starter code an exercise ships, by section number. Keep in step with
+ * `exerciseTier` in the site's src/lib/course/exercises.ts.
+ * - scaffold (01-06): starter files with gaps plus the tests.
+ * - tests-only (07-20): only the tests (and data files they read); the learner
+ *   creates every file the tests import.
+ * - from-scratch (21): like tests-only, and the tests check HTTP behavior only.
+ */
+export type ExerciseTier = 'scaffold' | 'tests-only' | 'from-scratch';
+
+export function tierOf(section: string): ExerciseTier {
+  const n = Number(section.slice(0, 2));
+  if (n <= 6) return 'scaffold';
+  return n <= 20 ? 'tests-only' : 'from-scratch';
+}

@@ -13,7 +13,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative, sep } from 'node:path';
-import { SECTIONS } from './sections.ts';
+import { SECTIONS, tierOf } from './sections.ts';
 
 export interface ExerciseResult {
   id: string;
@@ -76,7 +76,7 @@ export async function checkSolutions(
       const result: ExerciseResult = { id, section, ok: true, problems: [] };
       results.push(result);
       seen.set(id, [...(seen.get(id) ?? []), result]);
-      validateStructure(join(exercisesDir, section, id), result);
+      validateStructure(join(exercisesDir, section, id), section, result);
       if (!SECTIONS.includes(section)) {
         result.problems.push(
           `Unknown section folder "${section}": use one of the 21 course sections (see tools/sections.ts).`,
@@ -131,7 +131,7 @@ export async function checkSolutions(
   return results.filter(selected);
 }
 
-function validateStructure(dir: string, result: ExerciseResult): void {
+function validateStructure(dir: string, section: string, result: ExerciseResult): void {
   const solutionDir = join(dir, 'solution');
   const entries = filesUnder(dir).filter(
     (f) => !f.split(sep).includes('solution'),
@@ -141,6 +141,16 @@ function validateStructure(dir: string, result: ExerciseResult): void {
   }
   if (!existsSync(solutionDir) || filesUnder(solutionDir).length === 0) {
     result.problems.push('Missing solution/ folder (or it is empty).');
+    return;
+  }
+  if (tierOf(section) !== 'scaffold') {
+    for (const file of entries) {
+      if (file.endsWith('.ts') && !file.endsWith('.spec.ts')) {
+        result.problems.push(
+          `${file} is starter code, but exercises in ${section} ship tests only: move it into solution/.`,
+        );
+      }
+    }
     return;
   }
   for (const file of filesUnder(solutionDir)) {

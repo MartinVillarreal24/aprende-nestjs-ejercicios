@@ -7,6 +7,15 @@ import {
   DepositarCommand,
 } from './cuenta.js';
 
+// A missing handler decorator makes the bus throw; say what to check instead.
+async function conPista<T>(accion: Promise<T>, pista: string): Promise<T> {
+  try {
+    return await accion;
+  } catch (error) {
+    return expect.fail(`${String(error).split('\n')[0]} ${pista}`);
+  }
+}
+
 describe('saldo-con-cqrs', () => {
   let moduleRef: TestingModule;
   let comandos: CommandBus;
@@ -26,8 +35,9 @@ describe('saldo-con-cqrs', () => {
   });
 
   it('depositar suma al saldo y devuelve el saldo nuevo', async () => {
-    const primero = await comandos.execute(new DepositarCommand('ana', 50));
-    const segundo = await comandos.execute(new DepositarCommand('ana', 25));
+    const pista = '¿Pusiste @CommandHandler(DepositarCommand) en DepositarHandler?';
+    const primero = await conPista(comandos.execute(new DepositarCommand('ana', 50)), pista);
+    const segundo = await conPista(comandos.execute(new DepositarCommand('ana', 25)), pista);
 
     expect(
       primero,
@@ -37,14 +47,18 @@ describe('saldo-con-cqrs', () => {
   });
 
   it('la consulta devuelve el saldo y 0 si la cuenta no existe', async () => {
-    await comandos.execute(new DepositarCommand('ana', 40));
+    await conPista(
+      comandos.execute(new DepositarCommand('ana', 40)),
+      '¿Pusiste @CommandHandler(DepositarCommand) en DepositarHandler?',
+    );
+    const pista = '¿Pusiste @QueryHandler(ConsultarSaldoQuery) en ConsultarSaldoHandler?';
 
     expect(
-      await consultas.execute(new ConsultarSaldoQuery('ana')),
+      await conPista(consultas.execute(new ConsultarSaldoQuery('ana')), pista),
       'ConsultarSaldoQuery("ana") debería devolver 40. ¿Pusiste @QueryHandler(ConsultarSaldoQuery)?',
     ).toBe(40);
     expect(
-      await consultas.execute(new ConsultarSaldoQuery('luis')),
+      await conPista(consultas.execute(new ConsultarSaldoQuery('luis')), pista),
       'Una cuenta que no existe tiene saldo 0.',
     ).toBe(0);
   });

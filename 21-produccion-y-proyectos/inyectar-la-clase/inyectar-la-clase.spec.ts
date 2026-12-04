@@ -21,9 +21,13 @@ describe('inyectar-la-clase', () => {
   it('el módulo registra la dependencia con un token, no con la clase concreta', async () => {
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
     const proveedores = Reflect.getMetadata('providers', AppModule) as unknown[];
+    const esToken = (p: unknown) => {
+      const token = typeof p === 'object' && p !== null && 'provide' in p ? (p as { provide: unknown }).provide : undefined;
+      return typeof token === 'symbol' || typeof token === 'string';
+    };
     expect(
-      proveedores.some((p) => typeof p === 'object' && p !== null && 'provide' in p && typeof (p as { provide: unknown }).provide === 'symbol'),
-      'Registra CorreoFalso con un proveedor { provide: TOKEN, useClass: CorreoFalso } donde TOKEN es un Symbol.',
+      proveedores.some(esToken),
+      'Registra CorreoFalso con un proveedor { provide: TOKEN, useClass: CorreoFalso } donde TOKEN es un Symbol (o un texto), no una clase.',
     ).toBe(true);
     expect(moduleRef.get(NotificadorService)).toBeDefined();
   });

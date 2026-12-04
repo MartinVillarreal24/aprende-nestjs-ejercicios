@@ -2,7 +2,7 @@ import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { Inject, Injectable } from '@nestjs/common';
 import type { Cache } from 'cache-manager';
 
-// La fuente real tarda y cuesta dinero: queremos llamarla lo menos posible.
+// The real source is slow and costs money: we want to call it as little as possible.
 @Injectable()
 export class FuenteDeCotizaciones {
   async consultar(moneda: string): Promise<number> {
@@ -18,15 +18,15 @@ export class CotizacionesService {
     @Inject(CACHE_MANAGER) private readonly cache: Cache,
   ) {}
 
-  // Devuelve la cotización. Si ya está en la caché (clave `cotizacion:<moneda>`),
-  // la devuelve sin llamar a la fuente; si no, la consulta y la guarda 10 segundos
-  // (10_000 milisegundos).
+  // Exercise: return the quote. If it is already in the cache (key `cotizacion:<moneda>`),
+  // return it without calling the source; otherwise query it and keep it for 10 seconds
+  // (10_000 milliseconds).
   async obtener(moneda: string): Promise<number> {
     return this.fuente.consultar(moneda);
   }
 
-  // Borra la cotización guardada para que la próxima consulta vaya a la fuente.
+  // Exercise: delete the stored quote so the next query goes to the source.
   async invalidar(moneda: string): Promise<void> {
-    // Pendiente
+    // Pending
   }
 }

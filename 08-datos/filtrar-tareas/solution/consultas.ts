@@ -10,13 +10,13 @@ export const tareas = sqliteTable('tareas', {
 
 export type Tarea = typeof tareas.$inferSelect;
 
-// Las tareas que todavía no están hechas, ordenadas por id.
+// Exercise: the tasks that are not done yet, ordered by id.
 export async function pendientes(db: LibSQLDatabase<Record<string, unknown>>): Promise<Tarea[]> {
   return db.select().from(tareas).where(eq(tareas.hecha, false)).orderBy(tareas.id);
 }
 
-// Las tareas cuyo título contiene el texto (sin importar mayúsculas), por id.
-// Pista: SQLite compara con LIKE sin distinguir mayúsculas.
+// Exercise: the tasks whose title contains the text (ignoring case), by id.
+// Hint: SQLite compares with LIKE ignoring case.
 export async function buscar(db: LibSQLDatabase<Record<string, unknown>>, texto: string): Promise<Tarea[]> {
   return db
     .select()
@@ -25,12 +25,12 @@ export async function buscar(db: LibSQLDatabase<Record<string, unknown>>, texto:
     .orderBy(tareas.id);
 }
 
-// Las `cuantas` tareas más recientes (id más alto primero).
+// Exercise: the `cuantas` most recent tasks (highest id first).
 export async function ultimas(db: LibSQLDatabase<Record<string, unknown>>, cuantas: number): Promise<Tarea[]> {
   return db.select().from(tareas).orderBy(desc(tareas.id)).limit(cuantas);
 }
 
-// Cuántas tareas están hechas.
+// Exercise: how many tasks are done.
 export async function contarHechas(db: LibSQLDatabase<Record<string, unknown>>): Promise<number> {
   const [fila] = await db
     .select({ total: count() })

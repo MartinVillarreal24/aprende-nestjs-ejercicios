@@ -1,9 +1,9 @@
 import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
-// Completa la entidad. Además del id necesita:
-//   titulo     texto, obligatorio
-//   hecha      booleano que vale false por defecto
-//   creadaEn   fecha que se rellena sola al guardar (CreateDateColumn)
+// Exercise: complete the entity. Besides the id it needs:
+//   titulo     text, required
+//   hecha      boolean, false by default
+//   creadaEn   date filled in automatically when saving (CreateDateColumn)
 @Entity('tareas')
 export class Tarea {
   @PrimaryGeneratedColumn()

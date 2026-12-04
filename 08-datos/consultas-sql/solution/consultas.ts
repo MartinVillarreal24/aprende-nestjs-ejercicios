@@ -1,19 +1,19 @@
-// Escribe cada consulta como texto SQL. La tabla se llama `tareas` y tiene las
-// columnas id, titulo, hecha (0 o 1) y prioridad (un número del 1 al 5).
+// Exercise: write each query as SQL text. The table is called `tareas` and has the
+// columns id, titulo, hecha (0 or 1) and prioridad (a number from 1 to 5).
 export const consultas = {
-  // Todas las columnas de todas las tareas, ordenadas por id.
+  // Every column of every task, ordered by id.
   todas: 'SELECT * FROM tareas ORDER BY id',
 
-  // Solo el título de las tareas sin hacer (hecha = 0), de la más urgente
-  // (prioridad 1) a la menos, y a igual prioridad por id.
+  // Only the title of the tasks that are not done (hecha = 0), from the most urgent
+  // (prioridad 1) to the least, and by id when the priority is the same.
   pendientes:
     'SELECT titulo FROM tareas WHERE hecha = 0 ORDER BY prioridad, id',
 
-  // Una sola fila con una columna llamada `total`: cuántas tareas hay.
+  // A single row with a column called `total`: how many tasks there are.
   total: 'SELECT COUNT(*) AS total FROM tareas',
 
-  // Una fila por prioridad con las columnas `prioridad` y `cuantas`
-  // (cuántas tareas tienen esa prioridad), ordenadas por prioridad.
+  // One row per priority with the columns `prioridad` and `cuantas`
+  // (how many tasks have that priority), ordered by priority.
   porPrioridad:
     'SELECT prioridad, COUNT(*) AS cuantas FROM tareas GROUP BY prioridad ORDER BY prioridad',
 };

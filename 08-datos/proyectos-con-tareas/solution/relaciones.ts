@@ -13,8 +13,8 @@ export const tareas = sqliteTable('tareas', {
   proyectoId: integer('proyecto_id').references(() => proyectos.id),
 });
 
-// 1) Declara las relaciones: un proyecto tiene muchas tareas
-//    y cada tarea pertenece a un proyecto.
+// Exercise 1: declare the relations: a project has many tasks
+//    and each task belongs to one project.
 export const proyectosRelaciones = relations(proyectos, ({ many }) => ({
   tareas: many(tareas),
 }));
@@ -31,8 +31,8 @@ export type ProyectoConTareas = typeof proyectos.$inferSelect & {
   tareas: (typeof tareas.$inferSelect)[];
 };
 
-// 2) Devuelve los proyectos (ordenados por id) cada uno con sus tareas,
-//    usando la API relacional db.query.
+// Exercise 2: return the projects (ordered by id), each one with its tasks,
+//    using the relational API db.query.
 export async function listarProyectos(
   db: LibSQLDatabase<typeof esquema>,
 ): Promise<ProyectoConTareas[]> {

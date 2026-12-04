@@ -16,7 +16,7 @@ export class ArchivoService {
     @InjectDrizzle('archivo') private readonly archivo: LibSQLDatabase,
   ) {}
 
-  // Copia la tarea a la base "archivo" y la borra de la principal.
+  // Exercise: copy the task to the "archivo" database and delete it from the main one.
   async archivar(id: number): Promise<void> {
     const [tarea] = await this.principal.select().from(tareas).where(eq(tareas.id, id));
     if (!tarea) {
@@ -27,8 +27,8 @@ export class ArchivoService {
   }
 }
 
-// La base principal está en DB_PRINCIPAL. Registra además una segunda base
-// con nombre 'archivo' en DB_ARCHIVO e inyéctala en el servicio con su nombre.
+// The main database is in DB_PRINCIPAL. Also register a second database
+// named 'archivo' in DB_ARCHIVO and inject it into the service by name.
 @Module({
   imports: [
     DrizzleModule.forRoot({ drizzle, connection: process.env.DB_PRINCIPAL! }),

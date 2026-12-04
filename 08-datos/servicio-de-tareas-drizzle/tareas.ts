@@ -16,23 +16,23 @@ export type Tarea = typeof tareas.$inferSelect;
 export class TareasService {
   constructor(@InjectDrizzle() private readonly db: LibSQLDatabase) {}
 
-  // Guarda una tarea nueva y devuelve la fila completa (con su id).
+  // Exercise: save a new task and return the whole row (with its id).
   async crear(titulo: string): Promise<Tarea> {
     throw new Error('Pendiente: implementa crear()');
   }
 
-  // Devuelve todas las tareas ordenadas por id.
+  // Exercise: return every task ordered by id.
   async listar(): Promise<Tarea[]> {
     throw new Error('Pendiente: implementa listar()');
   }
 
-  // Marca la tarea como hecha y la devuelve.
-  // Si no existe, lanza NotFoundException.
+  // Exercise: mark the task as done and return it.
+  // If it does not exist, throw NotFoundException.
   async completar(id: number): Promise<Tarea> {
     throw new Error('Pendiente: implementa completar()');
   }
 
-  // Borra la tarea. Si no existe no pasa nada.
+  // Exercise: delete the task. If it does not exist, nothing happens.
   async borrar(id: number): Promise<void> {
     throw new Error('Pendiente: implementa borrar()');
   }

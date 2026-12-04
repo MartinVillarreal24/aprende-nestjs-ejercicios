@@ -1,10 +1,10 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 
-// Completa el esquema:
-//   titulo     texto obligatorio; Mongoose debe quitar los espacios de los extremos (trim)
-//   hecha      booleano que vale false por defecto
-//   etiquetas  lista de textos, vacía por defecto
-// y pide a Mongoose que añada las fechas createdAt y updatedAt (timestamps).
+// Exercise: complete the schema:
+//   titulo     required text; Mongoose must trim the spaces at both ends
+//   hecha      boolean, false by default
+//   etiquetas  list of strings, empty by default
+// and ask Mongoose to add the dates createdAt and updatedAt (timestamps).
 @Schema({ timestamps: true })
 export class Tarea {
   @Prop({ required: true, trim: true })

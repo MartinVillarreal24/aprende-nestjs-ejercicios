@@ -13,11 +13,11 @@ export const tareas = sqliteTable('tareas', {
   proyectoId: integer('proyecto_id').references(() => proyectos.id),
 });
 
-// Pasa todas las tareas del proyecto `desde` al proyecto `hasta` y borra
-// el proyecto `desde`. Un proyecto no puede tener más de 3 tareas: si el
-// destino se pasa, lanza un Error y todo debe quedar como estaba (las tareas
-// no se mueven y el proyecto `desde` no se borra).
-// Devuelve cuántas tareas se movieron.
+// Exercise: move every task of project `desde` to project `hasta` and delete
+// project `desde`. A project cannot have more than 3 tasks: if the
+// destination goes over, throw an Error and everything must stay as it was (the tasks
+// do not move and project `desde` is not deleted).
+// Return how many tasks were moved.
 export async function moverTareas(
   db: LibSQLDatabase<Record<string, unknown>>,
   desde: number,

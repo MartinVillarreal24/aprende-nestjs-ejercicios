@@ -4,11 +4,11 @@ import type { Cache } from 'cache-manager';
 
 let consultas = 0;
 
-// Haz que GET /catalogo se guarde en la caché:
-//  - activa el CacheInterceptor en el controlador (o en la ruta),
-//  - usa la clave fija 'catalogo' con @CacheKey,
-//  - y que dure 60 segundos con @CacheTTL (en milisegundos).
-// Después, haz que POST /catalogo/recargar borre esa clave.
+// Exercise: make GET /catalogo be stored in the cache:
+//  - enable the CacheInterceptor on the controller (or on the route),
+//  - use the fixed key 'catalogo' with @CacheKey,
+//  - and keep it for 60 seconds with @CacheTTL (in milliseconds).
+// Then make POST /catalogo/recargar delete that key.
 @Controller('catalogo')
 @UseInterceptors(CacheInterceptor)
 export class CatalogoController {

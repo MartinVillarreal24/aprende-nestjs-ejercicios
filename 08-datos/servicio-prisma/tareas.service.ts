@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 
-// Lo que Prisma generaría para el modelo Tarea (versión reducida).
+// What Prisma would generate for the Tarea model (reduced version).
 export interface Tarea {
   id: number;
   titulo: string;
@@ -18,8 +18,8 @@ export interface TareaDelegate {
   update(args: { where: { id: number }; data: Partial<Omit<Tarea, 'id'>> }): Promise<Tarea>;
 }
 
-// En un proyecto real, PrismaService extiende PrismaClient. Aquí es solo
-// el contrato que usa el servicio; las pruebas lo sustituyen por un doble.
+// In a real project PrismaService extends PrismaClient. Here it is only
+// the contract the service uses; the tests replace it with a test double.
 export abstract class PrismaService {
   abstract readonly tarea: TareaDelegate;
 }
@@ -28,23 +28,23 @@ export abstract class PrismaService {
 export class TareasService {
   constructor(private readonly prisma: PrismaService) {}
 
-  // Guarda una tarea nueva y la devuelve.
+  // Exercise: save a new task and return it.
   async crear(titulo: string): Promise<Tarea> {
     throw new Error('Pendiente: implementa crear()');
   }
 
-  // Las tareas sin hacer, ordenadas por id ascendente.
+  // Exercise: the tasks that are not done, ordered by id ascending.
   async pendientes(): Promise<Tarea[]> {
     throw new Error('Pendiente: implementa pendientes()');
   }
 
-  // Las `cuantas` tareas con el id más alto, la más nueva primero.
+  // Exercise: the `cuantas` tasks with the highest id, newest first.
   async recientes(cuantas: number): Promise<Tarea[]> {
     throw new Error('Pendiente: implementa recientes()');
   }
 
-  // Marca la tarea como hecha y la devuelve.
-  // Si no existe, lanza NotFoundException.
+  // Exercise: mark the task as done and return it.
+  // If it does not exist, throw NotFoundException.
   async completar(id: number): Promise<Tarea> {
     throw new Error('Pendiente: implementa completar()');
   }

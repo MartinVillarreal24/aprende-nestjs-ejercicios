@@ -14,20 +14,20 @@ export const TAREA = 'Tarea';
 export class TareasService {
   constructor(@InjectModel(TAREA) private readonly tareas: Model<Tarea>) {}
 
-  // Guarda una tarea nueva con Model.create() y la devuelve.
+  // Exercise: save a new task with Model.create() and return it.
   async crear(titulo: string): Promise<Tarea> {
     throw new Error('Pendiente: implementa crear()');
   }
 
-  // Las tareas sin hacer (hecha: false), con find(), las más nuevas primero:
-  // ordena por _id descendente con .sort({ _id: -1 }) y termina con .exec().
+  // Exercise: the tasks that are not done (hecha: false), with find(), newest first:
+  // sort by _id descending with .sort({ _id: -1 }) and finish with .exec().
   async pendientes(): Promise<Tarea[]> {
     throw new Error('Pendiente: implementa pendientes()');
   }
 
-  // Marca la tarea como hecha con findByIdAndUpdate(id, { hecha: true },
-  // { returnDocument: 'after' }).exec() y devuelve el documento nuevo.
-  // Si no existe (devuelve null), lanza NotFoundException.
+  // Exercise: mark the task as done with findByIdAndUpdate(id, { hecha: true },
+  // { returnDocument: 'after' }).exec() and return the new document.
+  // If it does not exist (it returns null), throw NotFoundException.
   async completar(id: string): Promise<Tarea> {
     throw new Error('Pendiente: implementa completar()');
   }

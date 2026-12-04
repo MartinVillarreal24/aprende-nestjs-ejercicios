@@ -2,7 +2,7 @@ import { Injectable, Module } from '@nestjs/common';
 import { DrizzleModule } from '@nestjs/drizzle';
 import { drizzle } from 'drizzle-orm/libsql';
 
-// Proveedor que sabe dónde está la base de datos. Lee DB_URL del entorno.
+// A provider that knows where the database is. It reads DB_URL from the environment.
 @Injectable()
 export class ConfiguracionDb {
   readonly url = process.env.DB_URL ?? ':memory:';
@@ -14,9 +14,9 @@ export class ConfiguracionDb {
 })
 export class ConfiguracionModule {}
 
-// Ahora la base de datos siempre está en memoria.
-// Cámbiala para que registre Drizzle con forRootAsync y use la url
-// que da ConfiguracionDb (importa ConfiguracionModule e inyecta ConfiguracionDb).
+// Right now the database is always in memory.
+// Exercise: change it to register Drizzle with forRootAsync and use the url
+// that ConfiguracionDb provides (import ConfiguracionModule and inject ConfiguracionDb).
 @Module({
   imports: [DrizzleModule.forRoot({ drizzle, connection: ':memory:' })],
 })

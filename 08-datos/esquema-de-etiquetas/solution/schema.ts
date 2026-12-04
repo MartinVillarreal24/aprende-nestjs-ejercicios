@@ -1,10 +1,10 @@
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
-// Edita esta tabla para que tenga, además del id:
-//   nombre     texto, obligatorio y único
-//   color      texto, vale '#888888' por defecto
-//   creadaEn   fecha (integer en modo 'timestamp'), obligatoria,
-//              se rellena sola con la fecha actual (columna "creada_en")
+// Exercise: edit this table so that, besides the id, it has:
+//   nombre     text, required and unique
+//   color      text, '#888888' by default
+//   creadaEn   date (integer in 'timestamp' mode), required,
+//              filled in with the current date (column "creada_en")
 export const etiquetas = sqliteTable('etiquetas', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   nombre: text('nombre').notNull().unique(),

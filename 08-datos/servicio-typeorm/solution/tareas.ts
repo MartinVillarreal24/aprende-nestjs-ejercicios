@@ -20,18 +20,18 @@ export class TareasService {
     @InjectRepository(Tarea) private readonly repositorio: Repository<Tarea>,
   ) {}
 
-  // Guarda una tarea nueva y la devuelve (con su id).
+  // Exercise: save a new task and return it (with its id).
   async crear(titulo: string): Promise<Tarea> {
     return this.repositorio.save(this.repositorio.create({ titulo }));
   }
 
-  // Las tareas sin hacer, ordenadas por id.
+  // Exercise: the tasks that are not done, ordered by id.
   async pendientes(): Promise<Tarea[]> {
     return this.repositorio.find({ where: { hecha: false }, order: { id: 'ASC' } });
   }
 
-  // Marca la tarea como hecha y la devuelve.
-  // Si no existe, lanza NotFoundException.
+  // Exercise: mark the task as done and return it.
+  // If it does not exist, throw NotFoundException.
   async completar(id: number): Promise<Tarea> {
     const tarea = await this.repositorio.findOneBy({ id });
     if (!tarea) {
@@ -41,7 +41,7 @@ export class TareasService {
     return this.repositorio.save(tarea);
   }
 
-  // Cuántas tareas hay en total.
+  // Exercise: how many tasks there are in total.
   async contar(): Promise<number> {
     return this.repositorio.count();
   }

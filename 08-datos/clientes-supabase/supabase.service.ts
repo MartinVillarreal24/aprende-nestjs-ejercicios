@@ -1,5 +1,5 @@
-// La función que crea un cliente de Supabase. En una aplicación real es
-// `createClient` de @supabase/supabase-js; aquí solo importa su forma.
+// The function that creates a Supabase client. In a real application it is
+// `createClient` from @supabase/supabase-js; here only its shape matters.
 export interface OpcionesDeCliente {
   auth: { persistSession: boolean; autoRefreshToken: boolean };
   global?: { headers: Record<string, string> };
@@ -19,16 +19,16 @@ export class SupabaseService {
     private readonly crearCliente: CrearCliente,
   ) {}
 
-  // Cliente del servidor: usa la clave secreta (se salta las reglas de acceso
-  // a las filas). Nunca debe guardar sesiones: persistSession y
-  // autoRefreshToken en false.
+  // Exercise: the server client: it uses the secret key (it skips the row-level
+  // access rules). It must never keep sessions: persistSession and
+  // autoRefreshToken set to false.
   get admin(): unknown {
     throw new Error('Pendiente: implementa admin');
   }
 
-  // Cliente que actúa como una persona: usa la clave pública (publishableKey)
-  // y envía su token en la cabecera Authorization como `Bearer <token>`.
-  // También sin guardar sesiones.
+  // Exercise: a client that acts as a person: it uses the public key (publishableKey)
+  // and sends the person's token in the Authorization header as `Bearer <token>`.
+  // Also without keeping sessions.
   forUser(token: string): unknown {
     throw new Error('Pendiente: implementa forUser()');
   }

@@ -22,20 +22,20 @@ export class TareasService {
     private readonly em: EntityManager,
   ) {}
 
-  // Guarda una tarea nueva (recuerda hacer flush) y la devuelve.
+  // Exercise: save a new task (remember to flush) and return it.
   async crear(titulo: string): Promise<Tarea> {
     const tarea = this.tareas.create({ titulo });
     await this.em.flush();
     return tarea;
   }
 
-  // Las tareas sin hacer, ordenadas por id.
+  // Exercise: the tasks that are not done, ordered by id.
   async pendientes(): Promise<Tarea[]> {
     return this.tareas.find({ hecha: false }, { orderBy: { id: 'asc' } });
   }
 
-  // Marca la tarea como hecha, guarda el cambio y la devuelve.
-  // Si no existe, lanza NotFoundException.
+  // Exercise: mark the task as done, save the change and return it.
+  // If it does not exist, throw NotFoundException.
   async completar(id: number): Promise<Tarea> {
     const tarea = await this.tareas.findOne({ id });
     if (!tarea) {
@@ -46,8 +46,8 @@ export class TareasService {
     return tarea;
   }
 
-  // Crea una tarea por cada título, todas o ninguna: si algún título está
-  // vacío, lanza un Error y no se guarda ninguna.
+  // Exercise: create one task per title, all or none: if any title is
+  // empty, throw an Error and save none.
   async crearVarias(titulos: string[]): Promise<number> {
     await this.em.transactional(async (em) => {
       for (const titulo of titulos) {

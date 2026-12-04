@@ -18,18 +18,18 @@ export class TareasService {
     @InjectConnection() private readonly sequelize: Sequelize,
   ) {}
 
-  // Guarda una tarea nueva y la devuelve.
+  // Exercise: save a new task and return it.
   async crear(titulo: string): Promise<Tarea> {
     return this.tareas.create({ titulo });
   }
 
-  // Las tareas sin hacer, ordenadas por id.
+  // Exercise: the tasks that are not done, ordered by id.
   async pendientes(): Promise<Tarea[]> {
     return this.tareas.findAll({ where: { hecha: false }, order: [['id', 'ASC']] });
   }
 
-  // Marca la tarea como hecha y la devuelve.
-  // Si no existe, lanza NotFoundException.
+  // Exercise: mark the task as done and return it.
+  // If it does not exist, throw NotFoundException.
   async completar(id: number): Promise<Tarea> {
     const tarea = await this.tareas.findByPk(id);
     if (!tarea) {
@@ -38,8 +38,8 @@ export class TareasService {
     return tarea.update({ hecha: true });
   }
 
-  // Crea una tarea por cada título, todas o ninguna: si algún título está
-  // vacío, lanza un Error y no se guarda ninguna.
+  // Exercise: create one task per title, all or none: if any title is
+  // empty, throw an Error and save none.
   async crearVarias(titulos: string[]): Promise<number> {
     return this.sequelize.transaction(async (transaction) => {
       for (const titulo of titulos) {

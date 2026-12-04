@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 
-// Lo que Prisma generaría para el modelo Tarea (versión reducida).
+// What Prisma would generate for the Tarea model (reduced version).
 export interface Tarea {
   id: number;
   titulo: string;
@@ -18,7 +18,7 @@ export interface Transaccion {
 
 export abstract class PrismaService implements Transaccion {
   abstract readonly tarea: TareaDelegate;
-  // Ejecuta `trabajo` como una transacción: si lanza un error, se deshace todo.
+  // Run `trabajo` as a transaction: if it throws, everything is rolled back.
   abstract $transaction<T>(trabajo: (tx: Transaccion) => Promise<T>): Promise<T>;
 }
 
@@ -26,8 +26,8 @@ export abstract class PrismaService implements Transaccion {
 export class TareasService {
   constructor(private readonly prisma: PrismaService) {}
 
-  // Marca como hechas todas las tareas de la lista. Si alguna no existe,
-  // lanza NotFoundException y NINGUNA tarea debe quedar marcada.
+  // Exercise: mark every task in the list as done. If any does not exist,
+  // throw NotFoundException and NO task may stay marked.
   async completarVarias(ids: number[]): Promise<Tarea[]> {
     return this.prisma.$transaction(async (tx) => {
       const resultado: Tarea[] = [];

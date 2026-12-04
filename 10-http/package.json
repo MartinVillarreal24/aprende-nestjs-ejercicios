@@ -4,6 +4,20 @@
   "private": true,
   "description": "Extra dependencies for the exercises of section 10-http",
   "type": "module",
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "@nestjs/microservices": "12.6.3",
+    "@nestjs/outbox": "0.1.4",
+    "@nestjs/platform-fastify": "12.6.3",
+    "@nestjs/serve-static": "12.1.1",
+    "@nestjs/storage": "0.0.5",
+    "@nestjs/webhooks": "0.0.4",
+    "compression": "1.8.2",
+    "express-session": "1.19.0",
+    "hbs": "4.4.0"
+  },
+  "devDependencies": {
+    "@types/compression": "1.8.1",
+    "@types/express-session": "1.19.0",
+    "@types/multer": "2.3.0"
+  }
 }

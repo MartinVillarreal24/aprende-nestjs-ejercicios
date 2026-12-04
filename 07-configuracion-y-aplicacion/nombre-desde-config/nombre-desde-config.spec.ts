@@ -29,12 +29,12 @@ describe('nombre-desde-config', () => {
   });
 
   it('el saludo usa APP_NAME de la configuración', async () => {
-    process.env.APP_NAME = 'Pichón';
+    process.env.APP_NAME = 'Noah';
     await arrancar();
 
     const res = await request(app.getHttpServer()).get('/');
 
-    expect(res.text, 'Con APP_NAME=Pichón, GET / debería devolver "Hola desde Pichón". Lee el valor con ConfigService, no escribas el nombre a mano.').toBe('Hola desde Pichón');
+    expect(res.text, 'Con APP_NAME=Noah, GET / debería devolver "Hola desde Noah". Lee el valor con ConfigService, no escribas el nombre a mano.').toBe('Hola desde Noah');
   });
 
   it('sin APP_NAME el saludo usa "Nest" como valor por defecto', async () => {

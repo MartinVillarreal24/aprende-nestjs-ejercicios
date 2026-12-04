@@ -39,6 +39,14 @@ describe('esquema-de-usuario', () => {
     );
   });
 
+  it('la contraseña necesita 8 caracteres y el nombre es opcional', async () => {
+    const corta = await crear({ email: 'ana@ejemplo.com', password: '1234567' });
+    const justa = await crear({ email: 'ana@ejemplo.com', password: '12345678' });
+
+    expect(corta.status, 'Una contraseña de 7 caracteres debería dar 400: el mínimo es 8.').toBe(400);
+    expect(justa.status, 'Una contraseña de 8 caracteres sin displayName debería dar 201: displayName es opcional.').toBe(201);
+  });
+
   it('rechaza propiedades que el esquema no declara', async () => {
     const res = await crear({ email: 'ana@ejemplo.com', password: 'secreta123', rol: 'admin' });
 

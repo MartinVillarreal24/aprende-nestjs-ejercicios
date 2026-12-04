@@ -9,6 +9,7 @@ describe('hash-con-sal', () => {
 
     expect(stored, 'El hash no debe contener la contraseña original.').not.toContain('secreto123');
     expect(stored, 'El formato esperado es "<sal en hex>:<clave en hex>".').toMatch(/^[0-9a-f]+:[0-9a-f]+$/);
+    expect(stored.split(':')[0], 'La sal debería tener 16 bytes (32 caracteres en hexadecimal).').toHaveLength(32);
   });
 
   it('usa una sal distinta cada vez', async () => {

@@ -4,7 +4,10 @@ import type { LibSQLDatabase } from 'drizzle-orm/libsql';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+// Creating two libSQL files and a Nest module can be slow when many suites run at once.
+vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
 
 type Db = LibSQLDatabase & { $client: { execute(sql: string): Promise<{ rows: unknown[][] }> } };
 

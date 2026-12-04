@@ -47,4 +47,12 @@ describe('consulta-con-esquema', () => {
     expect(limite.status, 'limit=51 debería dar 400: el máximo es 50.').toBe(400);
     expect(texto.status, 'page=abc debería dar 400.').toBe(400);
   });
+
+  it('rechaza números decimales y un límite de 0', async () => {
+    const decimal = await consultar('/products?page=1.5');
+    const cero = await consultar('/products?limit=0');
+
+    expect(decimal.status, 'page=1.5 debería dar 400: page es un número entero. Usa int().').toBe(400);
+    expect(cero.status, 'limit=0 debería dar 400: el mínimo es 1.').toBe(400);
+  });
 });

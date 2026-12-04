@@ -30,6 +30,13 @@ describe('validar-con-funcion', () => {
     ).toThrow(/DATABASE_URL/);
   });
 
+  it('lanza un error cuando DATABASE_URL está vacía', () => {
+    expect(
+      () => validate({ PORT: '3000', DATABASE_URL: '' }),
+      'Con DATABASE_URL vacía debería lanzar un error que la mencione: el texto no puede estar vacío.',
+    ).toThrow(/DATABASE_URL/);
+  });
+
   it('ConfigModule detiene el arranque con una configuración inválida', async () => {
     process.env.PORT = 'abc';
     process.env.DATABASE_URL = 'x';

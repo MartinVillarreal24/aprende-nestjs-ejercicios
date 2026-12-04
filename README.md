@@ -4,7 +4,7 @@ Este repositorio contiene los ejercicios del curso Aprende NestJS. Cada ejercici
 
 - Secciones 1 a 6: la carpeta trae archivos a medio hacer; los completas.
 - Secciones 7 a 20: la carpeta solo trae las pruebas; creas tú los archivos que importan, con los nombres que indica la lección.
-- Sección 21: solo las pruebas; armas el proyecto completo desde cero.
+- Sección 21: solo las pruebas. En los proyectos guiados generas la aplicación completa con `nest new` dentro de la carpeta del reto, y las pruebas solo le hacen peticiones HTTP.
 
 ## Requisitos
 
@@ -41,6 +41,17 @@ npm test -- hola-nest
 Al principio fallarán, y está bien: el mensaje te explica qué se esperaba. Abre la carpeta del ejercicio (`<NN>-<sección>/<identificador>/`), escribe o completa los archivos que indica la lección y vuelve a ejecutar el comando hasta que todo pase. Para que las pruebas se repitan solas al guardar, usa `npm run test:watch -- hola-nest`.
 
 No edites los archivos `*.spec.ts`: son las pruebas.
+
+## Proyectos de la sección 21
+
+Cada proyecto guiado es una aplicación completa. Dentro de la carpeta del reto, genera el proyecto con este nombre exacto, sin instalar dependencias (usa las de este repositorio):
+
+```bash
+cd 21-produccion-y-proyectos/proyecto-tienda
+nest new proyecto --skip-install --skip-git --package-manager npm
+```
+
+Las pruebas arrancan el `AppModule` de `proyecto/src/app.module.ts` y solo le hacen peticiones HTTP: puedes organizar el resto del código como quieras. Las pruebas propias que trae el proyecto generado no forman parte del reto.
 
 ## Soluciones
 

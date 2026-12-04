@@ -36,7 +36,7 @@ describe('servidor-con-fastify', () => {
 
   it('el servicio lee el adaptador con HttpAdapterHost', async () => {
     if (typeof app.inject !== 'function') {
-      expect.fail('La aplicación no corre sobre Fastify todavía: arregla primero crearApp().');
+      expect.fail('La aplicación no corre sobre Fastify: arregla primero crearApp().');
     }
     const res = await app.inject({ method: 'GET', url: '/info' });
     expect(res.json(), 'GET /info debería devolver { tipo: \'fastify\', conInject: true }. Usa this.host.httpAdapter.getType() y getInstance().').toEqual({ tipo: 'fastify', conInject: true });

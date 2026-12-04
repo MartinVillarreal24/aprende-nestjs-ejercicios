@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@app/comun": ["./libs/comun/src/index.ts"],
+      "@app/comun/*": ["./libs/comun/src/*"],
+      "@tienda/formato": ["./libs/formato/src/index.ts"],
+      "@tienda/formato/*": ["./libs/formato/src/*"]
+    }
+  }
+}

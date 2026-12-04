@@ -6,7 +6,7 @@ Este repositorio contiene los ejercicios del curso Aprende NestJS. Cada ejercici
 
 - Node.js 22.12 o superior. Recomendamos la versión LTS actual (Node 24).
 - npm (viene con Node).
-- Docker es opcional: solo lo necesitarás en las secciones que usan servicios externos (Redis, RabbitMQ, Postgres...). Cuando lleguemos a ellas, el repositorio incluirá un `compose.yaml` y la lección te lo indicará.
+- Docker es opcional: los ejercicios nunca lo necesitan. Algunas lecciones te proponen probar un broker o un colector real (Redis, RabbitMQ, Mosquitto, NATS, Kafka, Jaeger); para eso está `compose.yaml`. Levanta solo el que pide la lección, por ejemplo `docker compose up -d redis`, y apágalo con `docker compose down`. Todos los puertos quedan en `127.0.0.1`, así que nadie de tu red puede conectarse.
 
 Comprueba tu versión con `node --version`.
 

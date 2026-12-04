@@ -1,0 +1,26 @@
+# Optional services for the lessons that talk to a broker or a collector.
+# The exercises never need them: start one only when a lesson asks for it,
+# for example `docker compose up -d redis`, and stop it with `docker compose down`.
+# Every port is bound to 127.0.0.1, so nothing is reachable from your network.
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:6379:6379"]
+  rabbitmq:
+    image: rabbitmq:4-alpine
+    ports: ["127.0.0.1:5672:5672"]
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports: ["127.0.0.1:1883:1883"]
+    volumes: ["./compose/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro"]
+  nats:
+    image: nats:2-alpine
+    ports: ["127.0.0.1:4222:4222"]
+  kafka:
+    image: apache/kafka:4.0.0
+    ports: ["127.0.0.1:9092:9092"]
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    ports:
+      - "127.0.0.1:16686:16686" # web UI
+      - "127.0.0.1:4318:4318" # OTLP over HTTP

@@ -51,6 +51,8 @@ cd 21-produccion-y-proyectos/proyecto-tienda
 nest new proyecto --skip-install --skip-git --package-manager npm
 ```
 
+No ejecutes `npm install` dentro de `proyecto/`: tendrías dos copias de Nest y la inyección de dependencias fallaría. Lo que necesitan los proyectos ya está en este repositorio, también `drizzle-kit`: genera las migraciones con `npx drizzle-kit generate` dentro de `proyecto/`. Las pruebas se ejecutan desde dentro de `proyecto/`, así que `migrate(db, { migrationsFolder: './drizzle' })` funciona como en la lección.
+
 Las pruebas arrancan el `AppModule` de `proyecto/src/app.module.ts` y solo le hacen peticiones HTTP: puedes organizar el resto del código como quieras. Las pruebas propias que trae el proyecto generado no forman parte del reto.
 
 ## Soluciones

@@ -27,6 +27,11 @@ export interface CheckOptions {
   projectDir: string;
   /** Directory holding the `<NN>-<section>/<id>/` folders to check. */
   exercisesDir: string;
+  /**
+   * Only run and report these sections, given by folder name (`08-datos`) or
+   * number (`08`). Ids are still checked for duplicates across every section.
+   */
+  sections?: string[];
 }
 
 interface Outcome {
@@ -94,7 +99,10 @@ export async function checkSolutions(
     }
   }
 
-  const toRun = runnable.filter((r) => r.problems.length === 0);
+  const wanted = options.sections;
+  const selected = (r: ExerciseResult) =>
+    !wanted || wanted.some((s) => r.section === s || r.section.startsWith(`${s}-`));
+  const toRun = runnable.filter((r) => r.problems.length === 0 && selected(r));
   if (toRun.length > 0) {
     const starters = await runVariant('starter', toRun, options);
     const solutions = await runVariant('solution', toRun, options);
@@ -120,7 +128,7 @@ export async function checkSolutions(
   }
 
   for (const result of results) result.ok = result.problems.length === 0;
-  return results;
+  return results.filter(selected);
 }
 
 function validateStructure(dir: string, result: ExerciseResult): void {

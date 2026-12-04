@@ -3,7 +3,13 @@ import { fileURLToPath } from 'node:url';
 import { checkSolutions } from './check-solutions.ts';
 
 const projectDir = join(dirname(fileURLToPath(import.meta.url)), '..');
-const results = await checkSolutions({ projectDir, exercisesDir: projectDir });
+// Optional arguments limit the run to some sections: `npm run check:solutions -- 08 09-seguridad`.
+const sections = process.argv.slice(2);
+const results = await checkSolutions({
+  projectDir,
+  exercisesDir: projectDir,
+  sections: sections.length > 0 ? sections : undefined,
+});
 
 for (const r of results) {
   console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.section}/${r.id}`);

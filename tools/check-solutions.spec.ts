@@ -24,6 +24,18 @@ describe('checkSolutions', () => {
     });
   });
 
+  it('checks only the sections it is given, by folder name or number', async () => {
+    const all = await run('mixed');
+    const sections = [...new Set(all.map((r) => r.section))];
+    expect(sections.length).toBeGreaterThan(1);
+    const [first] = sections;
+    const byName = await checkSolutions({ projectDir, exercisesDir: fixture('mixed'), sections: [first!] });
+    expect(byName.length).toBeGreaterThan(0);
+    expect(byName.every((r) => r.section === first)).toBe(true);
+    const byNumber = await checkSolutions({ projectDir, exercisesDir: fixture('mixed'), sections: [first!.slice(0, 2)] });
+    expect(byNumber.map((r) => r.id)).toEqual(byName.map((r) => r.id));
+  });
+
   it('reports an exercise whose solution does not pass its tests', async () => {
     const [result] = await run('solution-fails');
     expect(result!.ok).toBe(false);

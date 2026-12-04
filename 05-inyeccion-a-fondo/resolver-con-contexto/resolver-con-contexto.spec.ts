@@ -14,7 +14,7 @@ describe('resolver-con-contexto', () => {
       numeros = await emisor.emitir();
     } catch (error) {
       expect.fail(
-        `emitir() lanzó un error: un proveedor transitorio no se pide con get(). Mensaje de Nest: ${String(error).split('\n')[0]}`,
+        `emitir() lanzó un error: un provider transitorio no se pide con get(). Mensaje de Nest: ${String(error).split('\n')[0]}`,
       );
     }
     await moduleRef.close();

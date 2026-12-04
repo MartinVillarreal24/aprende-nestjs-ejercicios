@@ -46,6 +46,6 @@ export class IdController {
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(ContextoMiddleware).forRoutes('*path');
+    consumer.apply(ContextoMiddleware).forRoutes('{*path}');
   }
 }

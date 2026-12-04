@@ -22,6 +22,6 @@ describe('pipe-global-recortar', () => {
   it('los textos del cuerpo llegan sin espacios sobrantes', async () => {
     const res = await request(app.getHttpServer()).post('/mensajes').send({ texto: '   hola   ' });
 
-    expect(res.body, 'El controlador debería recibir "hola" sin espacios: registra RecortarPipe con el proveedor APP_PIPE.').toEqual({ recibido: '[hola]' });
+    expect(res.body, 'El controlador debería recibir "hola" sin espacios: registra RecortarPipe con el provider APP_PIPE.').toEqual({ recibido: '[hola]' });
   });
 });

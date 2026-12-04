@@ -14,7 +14,7 @@ describe('descubrir-tareas', () => {
 
     expect(
       nombres,
-      'nombres() debería devolver ["correo", "limpieza"]: los valores de @Tarea de los proveedores marcados, ordenados. Usa DiscoveryService.getProviders() y getMetadataByDecorator().',
+      'nombres() debería devolver ["correo", "limpieza"]: los valores de @Tarea de los providers marcados, ordenados. Usa DiscoveryService.getProviders() y getMetadataByDecorator().',
     ).toEqual(['correo', 'limpieza']);
   });
 });

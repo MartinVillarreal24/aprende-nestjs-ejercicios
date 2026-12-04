@@ -7,12 +7,7 @@ export interface TaskEvent {
   task: unknown;
 }
 
-export interface SseMessage {
-  type: string;
-  data: unknown;
-}
-
-// In-process only: with several copies of the app, each one sees its own events.
+// In-process only: with several copies of the app, each one only sees its own events.
 @Injectable()
 export class TaskEvents {
   private readonly events = new Subject<TaskEvent>();
@@ -21,7 +16,7 @@ export class TaskEvents {
     this.events.next(event);
   }
 
-  forProject(projectId: number): Observable<SseMessage> {
+  forProject(projectId: number): Observable<{ type: string; data: unknown }> {
     return this.events.pipe(
       filter((event) => event.projectId === projectId),
       map((event) => ({ type: event.type, data: event.task })),

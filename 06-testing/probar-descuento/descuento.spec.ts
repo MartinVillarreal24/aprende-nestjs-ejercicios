@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { aplicarDescuento } from './descuento.js';
 
-// Escribe aquí tus pruebas para aplicarDescuento (mira descuento.ts).
-// Cubre: un descuento normal, el redondeo a dos decimales, los límites del
-// porcentaje (0 y 100), un porcentaje fuera de rango y un precio negativo.
+// Exercise: write your tests for aplicarDescuento here (see descuento.ts).
+// Cover: a normal discount, rounding to two decimals, the percentage limits
+// (0 and 100), a percentage out of range and a negative price.
 describe('aplicarDescuento', () => {
   it.todo('aplica un descuento normal');
 });

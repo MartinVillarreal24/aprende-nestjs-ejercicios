@@ -1,4 +1,4 @@
-// Sin cambios: este archivo se copia aquí solo para que la solución compile.
+// Unchanged: this file is copied here only so the solution compiles.
 export function aplicarDescuento(precio: number, porcentaje: number): number {
   if (precio < 0) {
     throw new RangeError('El precio no puede ser negativo');

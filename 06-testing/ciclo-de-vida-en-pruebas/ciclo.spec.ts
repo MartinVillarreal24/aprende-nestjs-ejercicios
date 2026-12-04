@@ -2,8 +2,9 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ConexionService, ReporteService } from './reporte.js';
 
-// Ejecuta este spec y lee los mensajes: algo del ciclo de vida no ocurre
-// antes de las pruebas. Arréglalo en beforeEach, sin tocar las pruebas.
+// Exercise: run this spec and read the messages: something in the lifecycle
+// does not happen before the tests. Fix it in beforeEach, without touching
+// the tests.
 describe('ReporteService', () => {
   let moduleRef: TestingModule;
   let conexion: ConexionService;

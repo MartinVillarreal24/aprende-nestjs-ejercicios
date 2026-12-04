@@ -1,4 +1,4 @@
-// Sin cambios: este archivo se copia aquí solo para que la solución compile.
+// Unchanged: this file is copied here only so the solution compiles.
 import { ConflictException, Injectable, Body, Controller, Post } from '@nestjs/common';
 
 @Injectable()

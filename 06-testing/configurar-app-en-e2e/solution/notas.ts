@@ -1,4 +1,4 @@
-// Sin cambios: este archivo se copia aquí solo para que la solución compile.
+// Unchanged: this file is copied here only so the solution compiles.
 import { Injectable, PipeTransform, INestApplication, Body, Controller, Get, Post, Module } from '@nestjs/common';
 
 @Injectable()
@@ -13,7 +13,7 @@ export class RecortarPipe implements PipeTransform {
   }
 }
 
-// La aplicación real llama a esta función en main.ts.
+// The real application calls this function in main.ts.
 export function configurarApp(app: INestApplication): void {
   app.useGlobalPipes(new RecortarPipe());
 }

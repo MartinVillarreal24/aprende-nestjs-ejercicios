@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { AvisosService } from './avisos.service.js';
 
-// En un proyecto Jest, `jest` es un global; aquí solo se declara para que el archivo compile.
+// In a Jest project, `jest` is a global; here it is only declared so the file compiles.
 declare const jest: any;
 
-// Este spec está escrito para Jest. Conviértelo a Vitest: la API es casi
-// idéntica, solo cambia el objeto de utilidades. No cambies lo que se
-// comprueba; en Vitest ese objeto hay que importarlo de 'vitest'.
+// Exercise: this spec is written for Jest. Convert it to Vitest: the API is
+// almost identical, only the utilities object changes. Do not change what is
+// checked; in Vitest that object has to be imported from 'vitest'.
 describe('AvisosService', () => {
   const servicio = new AvisosService();
 

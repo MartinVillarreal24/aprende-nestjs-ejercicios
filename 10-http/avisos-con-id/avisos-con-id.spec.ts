@@ -44,6 +44,50 @@ describe('avisos-con-id: GET /avisos', () => {
     expect(servicio.conectados, 'Al irse el cliente, conectados debería volver a 0. Usa finalize().').toBe(0);
   });
 
+  it('cuenta los ids por conexión: cada cliente empieza en 1', async () => {
+    const controlA = new AbortController();
+    const controlB = new AbortController();
+    const controlC = new AbortController();
+    try {
+      const a = await fetch(`${base}/avisos`, { signal: controlA.signal });
+      const b = await fetch(`${base}/avisos`, { signal: controlB.signal });
+      await esperar(50);
+      await publicar('uno');
+      await publicar('dos');
+      const [textoA, textoB] = await Promise.all([leerHasta(a, 'dos'), leerHasta(b, 'dos')]);
+      for (const texto of [textoA, textoB]) {
+        expect(texto, 'Cada conexión debería numerar sus eventos desde id: 1 (no uses un contador global).').toContain('id: 1\n');
+        expect(texto, 'El segundo evento de cada conexión debería llevar id: 2.').toContain('id: 2\n');
+        expect(texto, 'Los ids deberían contarse por conexión: con dos clientes no puede aparecer id: 3.').not.toContain('id: 3');
+      }
+
+      // A client that connects later starts from the beginning too.
+      const c = await fetch(`${base}/avisos`, { signal: controlC.signal });
+      await esperar(50);
+      await publicar('tres');
+      const textoC = await leerHasta(c, 'tres');
+      expect(textoC, 'Una conexión nueva debería empezar en id: 1, sin importar cuántos eventos se enviaron antes.').toContain('id: 1\n');
+      expect(textoC, 'La conexión nueva solo ha visto un evento: no debería llevar id: 2.').not.toContain('id: 2');
+    } finally {
+      controlA.abort();
+      controlB.abort();
+      controlC.abort();
+    }
+    await esperar(100);
+    expect(servicio.conectados, 'Al irse todos los clientes, conectados debería volver a 0.').toBe(0);
+  });
+
+  async function leerHasta(respuesta: Response, marca: string): Promise<string> {
+    const lector = respuesta.body!.getReader();
+    let texto = '';
+    while (!texto.includes(marca)) {
+      const { value, done } = await lector.read();
+      if (done) break;
+      texto += new TextDecoder().decode(value);
+    }
+    return texto;
+  }
+
   async function comprobar(control: AbortController): Promise<void> {
     const respuesta = await fetch(`${base}/avisos`, { signal: control.signal });
     expect(respuesta.headers.get('content-type')).toContain('text/event-stream');

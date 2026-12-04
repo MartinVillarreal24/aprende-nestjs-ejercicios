@@ -3,9 +3,9 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { PedidoActualService } from './pedido-actual.service.js';
 
-// PedidoActualService tiene ámbito de petición: Nest crea una instancia por
-// petición y no se puede obtener con get(). Ejecuta el spec, lee el error
-// y arregla servicioDe(). No cambies las pruebas.
+// Exercise: PedidoActualService is request-scoped: Nest creates one instance
+// per request and it cannot be obtained with get(). Run the spec, read the
+// error and fix servicioDe(). Do not change the tests.
 describe('PedidoActualService', () => {
   let moduleRef: TestingModule;
 

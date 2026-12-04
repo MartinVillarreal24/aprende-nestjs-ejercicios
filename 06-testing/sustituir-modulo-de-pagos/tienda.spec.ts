@@ -4,9 +4,9 @@ import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { PagosFalsoModule, PagosModule, TiendaModule } from './tienda.js';
 
-// TiendaModule importa PagosModule, que llama a una pasarela real y falla
-// en las pruebas. Sustituye el módulo entero por PagosFalsoModule en
-// beforeEach (overrideModule + useModule). No cambies las pruebas.
+// Exercise: TiendaModule imports PagosModule, which calls a real gateway and
+// fails in tests. Replace the whole module with PagosFalsoModule in
+// beforeEach (overrideModule + useModule). Do not change the tests.
 describe('Tienda (e2e)', () => {
   let app: INestApplication;
 

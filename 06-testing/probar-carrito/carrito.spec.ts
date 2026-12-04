@@ -2,10 +2,10 @@ import { Test } from '@nestjs/testing';
 import { describe, expect, it } from 'vitest';
 import { CarritoService, CatalogoService } from './carrito.service.js';
 
-// Monta un módulo de prueba con CarritoService y CatalogoService y escribe
-// las pruebas de CarritoService (mira carrito.service.ts). Cubre: el total,
-// que agregar dos veces el mismo producto suma, un producto que no existe y
-// una cantidad que no es un entero positivo.
+// Exercise: build a test module with CarritoService and CatalogoService and
+// write the tests for CarritoService (see carrito.service.ts). Cover: the
+// total, adding the same product twice adds up, a product that does not
+// exist and a quantity that is not a positive integer.
 describe('CarritoService', () => {
   it.todo('calcula el total del carrito');
 });

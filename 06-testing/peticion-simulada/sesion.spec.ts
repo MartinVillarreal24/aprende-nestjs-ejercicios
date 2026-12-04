@@ -3,11 +3,11 @@ import { Test } from '@nestjs/testing';
 import { describe, expect, it } from 'vitest';
 import { SesionService } from './sesion.service.js';
 
-// SesionService lee las cabeceras de la petición actual (REQUEST). En una
-// prueba no hay petición: regístrala con registerRequestByContextId y obtén
-// el servicio con resolve y el mismo contextId.
-// Cubre: el saludo con usuario, el saludo sin usuario, un admin y un rol que
-// no es admin (o sin rol).
+// Exercise: SesionService reads the headers of the current request (REQUEST).
+// In a test there is no request: register it with registerRequestByContextId
+// and get the service with resolve and the same contextId.
+// Cover: the greeting with a user, the greeting without a user, an admin and a
+// role that is not admin (or no role).
 describe('SesionService', () => {
   it.todo('saluda al usuario que indica la cabecera x-usuario');
 });

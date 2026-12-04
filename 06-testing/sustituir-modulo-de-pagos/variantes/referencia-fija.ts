@@ -13,7 +13,7 @@ export class PagosService {
 })
 export class PagosModule {}
 
-// Un módulo de pagos de mentira: siempre aprueba y no sale a internet.
+// A fake payments module: it always approves and never reaches the internet.
 @Module({
   providers: [
     {

@@ -3,8 +3,8 @@ import { Test } from '@nestjs/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { InventarioService, PedidosController, PedidosService } from './pedidos.js';
 
-// Ejecuta este spec y lee el error de Nest: la preparación del módulo de
-// prueba está incompleta. Arréglala sin tocar las pruebas.
+// Exercise: run this spec and read Nest's error: the test module setup is
+// incomplete. Fix it without touching the tests.
 describe('PedidosController', () => {
   let controlador: PedidosController;
   let inventario: InventarioService;

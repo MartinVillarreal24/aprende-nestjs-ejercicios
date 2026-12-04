@@ -2,11 +2,11 @@ import { Test } from '@nestjs/testing';
 import { describe, expect, it, vi } from 'vitest';
 import { CobrosService, PasarelaService } from './cobros.js';
 
-// PasarelaService de verdad lanza un error: sustitúyela por un doble
-// (con providers: [{ provide: ..., useValue: ... }] o con overrideProvider)
-// y escribe las pruebas de CobrosService (mira cobros.ts).
-// Cubre: lo que se envía a la pasarela, el id devuelto, un cobro rechazado
-// y un importe que no es mayor que 0 (la pasarela no debe llamarse).
+// Exercise: the real PasarelaService throws an error: replace it with a double
+// (with providers: [{ provide: ..., useValue: ... }] or with overrideProvider)
+// and write the tests for CobrosService (see cobros.ts).
+// Cover: what is sent to the gateway, the returned id, a rejected charge and
+// an amount that is not greater than 0 (the gateway must not be called).
 describe('CobrosService', () => {
   it.todo('cobra al cliente y devuelve el id del cobro');
 });

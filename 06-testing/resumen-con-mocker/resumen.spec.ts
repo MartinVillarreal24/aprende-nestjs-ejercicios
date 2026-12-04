@@ -2,11 +2,12 @@ import { Test } from '@nestjs/testing';
 import { describe, expect, it, vi } from 'vitest';
 import { RelojService, ResumenService, VentasRepository } from './resumen.js';
 
-// ResumenService depende de VentasRepository y RelojService, y no los
-// registramos: useMocker crea un doble para cada dependencia que falta.
-// Completa la función de useMocker (hoy no devuelve nada) para que:
-//   - el reloj diga que el mes actual es '2026-01'
-//   - el repositorio devuelva 30 como total de cualquier mes
+// Exercise: ResumenService depends on VentasRepository and RelojService, and
+// we do not register them: useMocker creates a double for each missing
+// dependency. Complete the useMocker function (it returns nothing today) so
+// that:
+//   - the clock says the current month is '2026-01'
+//   - the repository returns 30 as the total of any month
 describe('ResumenService', () => {
   async function crear() {
     const moduleRef = await Test.createTestingModule({

@@ -1,4 +1,4 @@
-// Sin cambios: este archivo se copia aquí solo para que la solución compile.
+// Unchanged: this file is copied here only so the solution compiles.
 import { Injectable, Module, Body, Controller, Post } from '@nestjs/common';
 
 @Injectable()
@@ -14,7 +14,7 @@ export class PagosService {
 })
 export class PagosModule {}
 
-// Un módulo de pagos de mentira: siempre aprueba y no sale a internet.
+// A fake payments module: it always approves and never reaches the internet.
 @Module({
   providers: [
     {

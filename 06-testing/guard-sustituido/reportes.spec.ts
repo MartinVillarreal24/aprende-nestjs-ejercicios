@@ -4,9 +4,9 @@ import request from 'supertest';
 import { afterEach, describe, expect, it } from 'vitest';
 import { ReportesModule, RolGuard } from './reportes.js';
 
-// RolGuard exige la cabecera x-rol: admin, y estas pruebas no la envían.
-// Queremos probar el reporte, no el guard: sustitúyelo en arrancar().
-// No cambies las pruebas.
+// Exercise: RolGuard requires the x-rol: admin header, and these tests do not
+// send it. We want to test the report, not the guard: replace it in arrancar().
+// Do not change the tests.
 describe('ReportesController (e2e)', () => {
   let app: INestApplication;
 

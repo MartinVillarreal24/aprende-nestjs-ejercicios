@@ -4,9 +4,9 @@ import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { configurarApp, NotasModule } from './notas.js';
 
-// En la aplicación real, main.ts llama a configurarApp(app) y las peticiones
-// pasan por RecortarPipe. Este spec no lo hace y las pruebas fallan.
-// Arréglalo en beforeEach, sin tocar las pruebas.
+// Exercise: in the real application, main.ts calls configurarApp(app) and the
+// requests go through RecortarPipe. This spec does not, and the tests fail.
+// Fix it in beforeEach, without touching the tests.
 describe('Notas (e2e)', () => {
   let app: INestApplication;
 

@@ -28,6 +28,15 @@ describe('micro-eventos', () => {
     await app.close();
   });
 
+  it('usa dos manejadores distintos para el mismo evento', () => {
+    const prototipo = PedidosController.prototype as unknown as Record<string, unknown>;
+    const manejadores = Object.getOwnPropertyNames(prototipo).filter((nombre) => {
+      const metodo = prototipo[nombre];
+      return typeof metodo === 'function' && (Reflect.getMetadata('microservices:pattern', metodo) ?? []).includes('pedido.creado');
+    });
+    expect(manejadores.length, 'El enunciado pide dos manejadores de "pedido.creado": uno que guarde el id y otro que sume el total.').toBe(2);
+  });
+
   it('guarda el id y suma el total cuando llega el evento', async () => {
     await lastValueFrom(client.emit('pedido.creado', { id: 7, total: 30 }), { defaultValue: undefined });
     await lastValueFrom(client.emit('pedido.creado', { id: 8, total: 12 }), { defaultValue: undefined });

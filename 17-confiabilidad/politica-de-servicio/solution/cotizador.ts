@@ -26,7 +26,7 @@ export class CotizadorService {
     resiliencia: ResilienceService,
   ) {
     this.politica = resiliencia.create({
-      retry: { attempts: 3, backoff: { delay: 5, jitter: 'none' } },
+      retry: { attempts: 3, backoff: { delay: 5, factor: 1, jitter: 'none' } },
     });
   }
 

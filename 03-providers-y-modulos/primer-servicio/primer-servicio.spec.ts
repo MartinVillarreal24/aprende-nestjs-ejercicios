@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AppModule } from './app.module.js';
 import { TareasService } from './tareas.service.js';
 
-describe('servicio-de-tareas: TareasService', () => {
+describe('primer-servicio: TareasService', () => {
   it('agregar crea tareas con ids correlativos y sin completar', () => {
     const servicio = new TareasService();
     const primera = servicio.agregar('Comprar pan');
@@ -40,7 +40,7 @@ describe('servicio-de-tareas: TareasService', () => {
   });
 });
 
-describe('servicio-de-tareas: la API', () => {
+describe('primer-servicio: la API', () => {
   let app: INestApplication;
 
   beforeAll(async () => {

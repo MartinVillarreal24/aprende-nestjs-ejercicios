@@ -4,7 +4,7 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AppModule } from './app.module.js';
 
-describe('actualizar-parcial', () => {
+describe('entrada-de-edicion', () => {
   let app: INestApplication;
 
   beforeAll(async () => {

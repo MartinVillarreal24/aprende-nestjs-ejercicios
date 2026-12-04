@@ -13,8 +13,8 @@ Comprueba tu versión con `node --version`.
 ## Empezar
 
 ```bash
-git clone <url-del-repositorio>
-cd <carpeta-clonada>
+git clone https://github.com/MartinVillarreal24/aprende-nestjs-ejercicios.git
+cd aprende-nestjs-ejercicios
 npm install
 ```
 

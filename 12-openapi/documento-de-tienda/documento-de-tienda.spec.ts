@@ -35,7 +35,7 @@ describe('documento-de-tienda', () => {
     ).toEqual([{ url: 'http://localhost:3000', description: 'Desarrollo' }]);
   });
 
-  it('documenta la ruta que ya existe', () => {
+  it('documenta la ruta /productos', () => {
     expect(Object.keys(documento.paths), 'El documento debería incluir la ruta /productos.').toEqual(['/productos']);
   });
 });

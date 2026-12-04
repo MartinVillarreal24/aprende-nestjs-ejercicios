@@ -4,6 +4,11 @@
   "private": true,
   "description": "Extra dependencies for the exercises of section 20-arquitectura-y-herramientas",
   "type": "module",
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "@nestjs/cqrs": "12.1.3",
+    "nest-commander": "3.21.0"
+  },
+  "devDependencies": {
+    "nest-commander-testing": "3.6.0"
+  }
 }

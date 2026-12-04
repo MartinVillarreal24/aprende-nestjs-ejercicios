@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@app/comun": ["./libs/comun/src/index.ts"],
+      "@app/comun/*": ["./libs/comun/src/*"]
+    }
+  }
+}
